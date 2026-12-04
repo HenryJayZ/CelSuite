@@ -55,7 +55,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 @keyframes pitScroll{0%{opacity:.36}77%,100%{opacity:.96}}
 #tint{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(120% 80% at 50% -10%,hsl(var(--h) 85% 55% / .14),transparent 60%),radial-gradient(90% 60% at 50% 110%,hsl(var(--h) 85% 40% / .12),transparent 60%);animation:tintBreath 12s ease-in-out infinite alternate;will-change:opacity}
 @keyframes tintBreath{0%{opacity:.76}100%{opacity:1}}
-.mobnote{position:fixed;top:56px;left:10px;z-index:149;display:none;font-size:10.5px;font-weight:600;color:#000;background:hsl(0 0% 100% / .88);padding:3px 9px;border-radius:99px;pointer-events:none;animation:mobPulse 3.2s ease-in-out infinite}
+.mobnote{position:fixed;top:56px;left:10px;z-index:149;display:none;font-size:10.5px;font-weight:600;color:#000;background:hsl(0 0% 100% / .88);padding:3px 9px;border-radius:99px;pointer-events:auto;cursor:pointer;animation:mobPulse 3.2s ease-in-out infinite;transition:opacity .22s ease,transform .22s ease}
 @keyframes mobPulse{0%,100%{transform:translateY(0);opacity:.88}50%{transform:translateY(2px);opacity:1}}
 #nav{position:fixed;top:0;left:0;right:0;z-index:150;display:flex;align-items:center;gap:14px;padding:10px 22px;background:var(--glass);backdrop-filter:blur(14px) saturate(1.25);-webkit-backdrop-filter:blur(14px) saturate(1.25);border-bottom:1px solid var(--line);transform:translateZ(0)}
 .logo{display:flex;align-items:center;gap:10px;transition:transform .3s cubic-bezier(.2,1.4,.3,1)}
@@ -646,7 +646,7 @@ html.potato .puzbeam{display:none}
 <div class="bg" id="bgB" style="opacity:0"></div>
 <div id="pit"></div>
 <div id="tint"></div>
-<div class="mobnote">*Desktop Site Recommended</div>
+<div class="mobnote" id="mobNote" title="Tap to dismiss">*Desktop Site Recommended ×</div>
 <div id="celSb" aria-hidden="true"><div id="celSbThumb"></div></div>
 
 <header id="nav">
@@ -1450,6 +1450,7 @@ flogo.addEventListener("click",()=>{
   flogo.classList.remove("spin");void flogo.offsetWidth;flogo.classList.add("spin");
 });
 
+const mobNote=$("mobNote");if(mobNote)mobNote.addEventListener("click",()=>{mobNote.style.animation="none";mobNote.style.opacity="0";mobNote.style.transform="scale(.86)";setTimeout(()=>{mobNote.style.display="none"},220)});
 const burger=$("burger"),sheet=$("sheet");
 function closeSheet(){sheet.classList.remove("open");burger.classList.remove("open")}
 burger.onclick=e=>{e.stopPropagation();sheet.classList.toggle("open");burger.classList.toggle("open")};
@@ -1641,9 +1642,17 @@ window.TYPEWRITER=(function(){
       }
     }
   },{threshold:0.55,rootMargin:"0px 0px -16% 0px"});
+  function primeBlank(el){
+    const full=el.dataset.twRaw||(el.dataset.twRaw=el.textContent);
+    if(not(full))return;
+    const d=document.createElement("span");d.className="tw-done";
+    const g=document.createElement("span");g.className="tw-ghost";g.textContent=full;
+    el.textContent="";el.append(d,g);
+  }
   function observeScope(scope){
     (scope||document).querySelectorAll("[data-type='text']").forEach(el=>{
       if(not(el.dataset.twRaw))el.dataset.twRaw=el.textContent;
+      if(not(el.dataset.twPlayed))primeBlank(el);
       if(not(el.dataset.twWatched)){
         el.dataset.twWatched="1";
         twIO.observe(el);
@@ -1653,6 +1662,7 @@ window.TYPEWRITER=(function(){
   function replayScope(scope){
     (scope||document).querySelectorAll("[data-type='text']").forEach(el=>{
       delete el.dataset.twPlayed;
+      primeBlank(el);
       if(not(el.dataset.twWatched)){
         el.dataset.twWatched="1";
         twIO.observe(el);
