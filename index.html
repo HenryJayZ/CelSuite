@@ -1075,7 +1075,7 @@ window.SUITE_WHEEL=(function(){
         </svg>
         <button class="hub-core" id="hubCore" type="button" title="Click to pause/resume auto-spin">
           <img id="hubCoreImg" src="${APPS[0].icon}" alt="" draggable="false">
-          <span class="hub-idx" id="hubIdx">01/06</span>
+          <span class="hub-idx" id="hubIdx">1/6</span>
         </button>
       </div>
       <div class="hub-ctrls">
@@ -1113,7 +1113,7 @@ window.SUITE_WHEEL=(function(){
     stage.style.setProperty("--wg1",a.accent);
     stage.style.setProperty("--wg2",cs.getPropertyValue("--g2").trim()||a.accent);
     stage.style.setProperty("--wg3",cs.getPropertyValue("--g3").trim()||a.accent);
-    hubCoreImg.src=a.icon;hubIdx.textContent=`0${idx+1}/0${N}`;
+    hubCoreImg.src=a.icon;hubIdx.textContent=`${idx+1}/${N}`;
     hubCore.classList.remove("pop");void hubCore.offsetWidth;hubCore.classList.add("pop");
     hubShock.classList.remove("boom");void hubShock.offsetWidth;hubShock.classList.add("boom");
     hubSpoke.classList.remove("fire");void hubSpoke.offsetWidth;hubSpoke.classList.add("fire");
