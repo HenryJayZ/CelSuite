@@ -1095,7 +1095,7 @@ window.SUITE_WHEEL=(function(){
             </div>
             <p class="wslice-short">${escHTML(a.short)}</p>
           </div>
-          <span class="wslice-hint">${MOBILE?"Tap for card":"Hover for full card"} →</span>
+          <span class="wslice-hint">${MOBILE?"Tap for card":"Hover icon/name (1s)"} →</span>
           <div class="wsheen"></div>
         </article>
       `).join("")}
@@ -1210,11 +1210,18 @@ window.SUITE_WHEEL=(function(){
   stage.addEventListener("pointerenter",()=>{hovered=true});
   stage.addEventListener("pointerleave",()=>{hovered=false;clearTimeout(hoverTimer);closePop();kick()});
   slices.forEach(s=>{
-    s.addEventListener("pointerenter",e=>{
-      if(e.pointerType!=="mouse")return;
-      const idx=Number(s.dataset.wi);
+    const idx=Number(s.dataset.wi);
+    const hit=el=>el&&el.closest&&el.closest(".imgwrap.ic,.appicon,h3");
+    s.addEventListener("pointerover",e=>{
+      if(e.pointerType!=="mouse"||neq(idx,activeIdx)||not(hit(e.target)))return;
+      if(hit(e.relatedTarget))return;
       clearTimeout(hoverTimer);
-      hoverTimer=setTimeout(()=>{spinTo(idx);openPop(idx)},120);
+      hoverTimer=setTimeout(()=>{if(idx===activeIdx&&popIdx===-1)openPop(idx)},1000);
+    });
+    s.addEventListener("pointerout",e=>{
+      if(e.pointerType!=="mouse"||not(hit(e.target)))return;
+      if(hit(e.relatedTarget))return;
+      clearTimeout(hoverTimer);
     });
   });
 
