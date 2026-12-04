@@ -306,8 +306,8 @@ footer small:hover{color:var(--ink)}
 /* ===== 2026 TYPEWRITER ENGINE ===== */
 .tw-done{color:inherit}
 .tw-ghost{opacity:0;pointer-events:none;user-select:none}
-.tw-caret{display:inline-block;width:1.5px;height:1.02em;vertical-align:-0.14em;margin-left:2px;margin-right:-3.5px;background:var(--acc);box-shadow:0 0 8px var(--glow);animation:twBlink .65s steps(2,jump-none) infinite;transition:opacity .32s ease}
-.liquid .tw-caret{background:var(--acc-dark);box-shadow:none}
+.tw-caret{display:inline-block;width:clamp(2px,.032em,4.5px);height:1.02em;vertical-align:-0.14em;margin-left:2px;margin-right:-4px;background:var(--acc);box-shadow:0 0 12px var(--glow);animation:twBlink .6s steps(2,jump-none) infinite;transition:opacity .32s ease}
+.liquid .tw-caret{background:var(--acc-dark);box-shadow:0 0 8px rgba(255,255,255,.35)}
 @keyframes twBlink{50%{opacity:0}}
 /* ===== 2026 ANIMATED +20% EXPANDING SCROLLBAR ENGINE ===== */
 ::-webkit-scrollbar{width:var(--sb-w,10px);height:var(--sb-w,10px)}
@@ -535,6 +535,8 @@ html.potato .puzbeam{display:none}
   transform:translate3d(-50%,135px,0) scale(.58);opacity:0;
   transition:transform .34s cubic-bezier(.55,0,1,.45),opacity .24s ease .09s;
 }
+.lock-bubble .lb-ico{flex:none;color:var(--acc);margin-right:7px;filter:drop-shadow(0 0 6px var(--glow));transition:transform .25s ease,opacity .2s ease}
+.lock-bubble.done .lb-ico{color:#5ee8a2;filter:drop-shadow(0 0 6px hsl(150 70% 50% / .45))}
 .lock-bubble .lb-caret{
   display:inline-block;width:1.5px;height:1.05em;margin-left:2px;flex:none;
   background:var(--acc);box-shadow:0 0 8px var(--glow);
@@ -668,10 +670,10 @@ html.potato .puzbeam{display:none}
 <main id="root">
 <section class="view" id="view-home">
   <div class="hero" id="hero">
-    <div class="hlayer base"><h1 class="heroT" data-type="text" data-speed="78" data-caret-ms="2000" data-sync="#liquidHeroT">CelSuite</h1></div>
+    <div class="hlayer base"><h1 class="heroT" data-type="text" data-speed="95" data-delay="180" data-caret-ms="2000" data-sync="#liquidHeroT">CelSuite</h1></div>
     <div class="hlayer liquid" id="liquid"><h1 class="heroT" id="liquidHeroT">CelSuite</h1></div>
-    <div class="reveal" id="revealLine" data-type="text" data-speed="42" data-caret-ms="2000">By HenryJayz :)</div>
-    <div class="cue" id="cue" role="button" aria-label="Scroll down to The Suite" data-type="text" data-speed="68" data-caret-ms="2000">SCROLL</div>
+    <div class="reveal" id="revealLine" data-type="text" data-speed="44" data-caret-ms="2000">By HenryJayz :)</div>
+    <div class="cue" id="cue" role="button" aria-label="Scroll down to The Suite" data-type="text" data-speed="85" data-delay="950" data-caret-ms="2000">SCROLL</div>
   </div>
   <div class="strip rv" id="stats"></div>
   <div class="suite-sep rv" aria-hidden="true"><span class="sep-node">❖</span></div>
@@ -1036,13 +1038,18 @@ $("labGrid").innerHTML=LAB.map((l,idx)=>`
  </article>`).join("");
 
 let shakeTimer=0,activeBubbleCancel=null;
-function showLockBubble(msg){
+const LOCK_SVG='<svg class="lb-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/><circle cx="12" cy="15.5" r="1" fill="currentColor"/></svg>';
+const DONE_SVG='<svg class="lb-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 7.6-1.7"/><path d="m9.5 15.5 1.8 1.8 3.4-3.6"/></svg>';
+function showLockBubble(msg,isDone){
   if(activeBubbleCancel){activeBubbleCancel();activeBubbleCancel=null}
   const el=document.createElement("div");
-  el.className="lock-bubble";
+  el.className="lock-bubble"+(isDone?" done":"");
+  const icoWrap=document.createElement("span");
+  icoWrap.innerHTML=isDone?DONE_SVG:LOCK_SVG;
+  icoWrap.style.display="none";
   const txtSpan=document.createElement("span");
   const caret=document.createElement("span");caret.className="lb-caret";caret.style.display="none";
-  el.append(txtSpan,caret);
+  el.append(icoWrap,txtSpan,caret);
   document.body.appendChild(el);
 
   const chars=Array.from(msg);
@@ -1055,6 +1062,7 @@ function showLockBubble(msg){
   t1=setTimeout(()=>{
     if(dead)return;
     el.classList.add("wide");
+    icoWrap.style.display="inline-flex";
     caret.style.display="inline-block";
     let i=0;
     iv=setInterval(()=>{
@@ -1073,6 +1081,7 @@ function showLockBubble(msg){
             if(j<=0){
               clearInterval(iv);
               caret.style.display="none";
+              icoWrap.style.display="none";
               el.classList.remove("wide");
               t3=setTimeout(()=>{
                 if(dead)return;
@@ -1096,8 +1105,9 @@ $("labGrid").addEventListener("click",e=>{
   card.classList.remove("denied");void card.offsetWidth;card.classList.add("denied");
   setTimeout(()=>card.classList.remove("denied"),520);
   const item=LAB[Number(card.dataset.labIdx)];
-  const msg=item&&item.done?"🔒 Finished, awaiting public drop!":"🔒 Locked in the Lab · still brewing!";
-  showLockBubble(msg);
+  const isDone=Boolean(item&&item.done);
+  const msg=isDone?"Finished, awaiting public drop!":"Locked in the Lab · still brewing!";
+  showLockBubble(msg,isDone);
 });
 const featHTML=f=>f.map(x=>`<div class="fitem rv"><b>${escHTML(x[0])}</b><span class="selectable">${escHTML(x[1])}</span></div>`).join("");
 const dlHTML=(arr,url)=>arr.map(x=>`<div class="dlitem rv"><b>${ICO[x.ico]||""}${escHTML(x.t)}</b><span class="selectable">${escHTML(x.d)}</span><a class="btn" href="${url}" target="_blank" rel="noopener">Download ↗</a></div>`).join("");
@@ -1527,12 +1537,13 @@ window.TYPEWRITER=(function(){
   }
   function stepJobs(now){
     twRAF=0;
-    if(IDLE.on||document.hidden||jobs.size===0)return;
-    if(now-lastScrollT<120){
+    if(document.hidden||jobs.size===0)return;
+    if(now-lastScrollT<90){
       twRAF=requestAnimationFrame(stepJobs);
       return;
     }
     for(const [el,job] of jobs){
+      if(now<job.startAt)continue;
       if(now-job.last>=job.speed){
         job.last=now;
         job.idx=Math.min(job.chars.length,job.idx+job.step);
@@ -1562,18 +1573,21 @@ window.TYPEWRITER=(function(){
     }
     if(jobs.size>0)twRAF=requestAnimationFrame(stepJobs);
   }
-  function kick(){if(not(twRAF)&&jobs.size>0&&not(IDLE.on)&&not(document.hidden))twRAF=requestAnimationFrame(stepJobs)}
+  function kick(){if(not(twRAF)&&jobs.size>0&&not(document.hidden))twRAF=requestAnimationFrame(stepJobs)}
   WAKE.push(kick);
+  document.addEventListener("visibilitychange",()=>{if(not(document.hidden))kick()});
   function play(el){
     if(REDUCED)return;
     const full=el.dataset.twRaw||(el.dataset.twRaw=el.textContent);
     if(not(full))return;
     const chars=Array.from(full);
-    const speed=Math.max(12,Number(el.dataset.speed)||26);
+    const isHdr=el.matches("h1,h2,.heroT,.cue");
+    const baseSpeed=Number(el.dataset.speed)||26;
+    const speed=Math.max(12,el.matches("h2")?Math.max(54,baseSpeed):baseSpeed);
     const rawStep=Number(el.dataset.speed)<=6?8:Number(el.dataset.speed)<=16?3:1;
     const step=POTATO?rawStep*2:rawStep;
-    const isHdr=el.matches("h1,h2,.heroT,.cue");
     const caretMs=el.dataset.caretMs?Number(el.dataset.caretMs):(isHdr?2000:420);
+    const delay=el.dataset.delay?Number(el.dataset.delay):(el.matches("h2")?220:0);
     const doneSpan=document.createElement("span");doneSpan.className="tw-done";
     const caretSpan=document.createElement("span");caretSpan.className="tw-caret";
     const ghostSpan=document.createElement("span");ghostSpan.className="tw-ghost";
@@ -1591,7 +1605,8 @@ window.TYPEWRITER=(function(){
         mirror={doneSpan:md,caretSpan:mc,ghostSpan:mg};
       }
     }
-    jobs.set(el,{full,chars,speed,step,caretMs,idx:0,last:performance.now(),doneSpan,caretSpan,ghostSpan,mirror,mirrorEl});
+    const now=performance.now();
+    jobs.set(el,{full,chars,speed,step,caretMs,startAt:now+delay,idx:0,last:now+delay,doneSpan,caretSpan,ghostSpan,mirror,mirrorEl});
     kick();
   }
   const twIO=new IntersectionObserver(entries=>{
