@@ -87,10 +87,11 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 .sheet a:hover{background:hsl(var(--h) 60% 50% / .16);transform:translateX(5px)}
 .hero{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;cursor:crosshair;touch-action:pan-y;contain:layout paint}
 .hlayer{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
-.heroT{font-family:var(--disp);font-size:clamp(52px,13.5vw,168px);letter-spacing:.01em;line-height:1;text-align:center;padding:0 12px;pointer-events:none}
+.heroT{font-family:var(--disp);font-size:clamp(52px,13.5vw,168px);letter-spacing:.01em;line-height:1;text-align:center;padding:0 12px;pointer-events:none;animation:heroFloat 6s ease-in-out infinite alternate}
 @keyframes heroFloat{0%{transform:scale(1)}100%{transform:scale(1.018)}}
 .base .heroT{color:var(--ink);text-shadow:0 8px 44px rgba(0,0,0,.55),0 0 38px var(--glow)}
-#paintCv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.liquid{background:radial-gradient(circle at 50% 45%,hsl(var(--h) 92% 64%),var(--acc) 45%,var(--acc-deep) 80%);clip-path:circle(0px at -300px -300px);will-change:clip-path;transform:translateZ(0);pointer-events:none}
+.liquid .heroT{color:var(--acc-dark)}
 .reveal{position:absolute;bottom:24%;left:0;right:0;text-align:center;font-family:var(--disp);font-size:clamp(18px,3vw,30px);color:var(--sub);opacity:0;transform:translateY(14px);transition:opacity .9s .15s,transform .9s .15s;pointer-events:none}
 .reveal.on{opacity:1;transform:none}
 .cue{position:absolute;bottom:calc(24% - 42px);left:50%;transform:translateX(-50%);color:var(--sub);font-size:11px;letter-spacing:.25em;animation:bob 2.2s infinite;pointer-events:auto;cursor:pointer;transition:color .25s,letter-spacing .25s,text-shadow .25s}
@@ -250,13 +251,12 @@ footer .imgwrap.round .flogo{margin:0;width:100%;height:100%}
   perspective:1200px;
 }
 .wcard{
-  position:absolute;left:0;right:0;top:50%;
-  margin-top:-206px;height:412px;
+  position:absolute;left:0;right:0;top:50%;height:auto;min-height:372px;
   border-radius:22px;padding:24px 28px;
-  background:hsl(var(--h) 44% 9% / .92);
+  background:#0b0c10;
   border:1px solid color-mix(in srgb,var(--g1) 38%,var(--line));
   box-shadow:0 24px 60px -24px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.14);
-  overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;
+  overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;gap:10px;
   will-change:transform,opacity;cursor:pointer;
   transition:border-color .3s ease,box-shadow .35s ease;
 }
@@ -300,8 +300,8 @@ footer .imgwrap.round .flogo{margin:0;width:100%;height:100%}
 .wcard.landed .wfeat{animation:wFeatPop .48s cubic-bezier(.16,1,.3,1) both;animation-delay:var(--fd,0ms)}
 @keyframes wFeatPop{from{opacity:0;transform:translateY(10px) scale(.96)}to{opacity:1;transform:none}}
 .wfeat:hover{transform:translateY(-2px);border-color:var(--g1);background:rgba(0,0,0,.52)}
-.wfeat b{display:block;font-size:12px;color:var(--g1);margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.wfeat span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:11.5px;color:var(--sub);line-height:1.35}
+.wfeat b{display:block;font-size:12.5px;color:var(--g1);margin-bottom:3px;line-height:1.25}
+.wfeat span{display:block;font-size:12px;color:var(--sub);line-height:1.38}
 .wcard-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .wcard-hint{font-size:11.5px;color:var(--sub);opacity:.78}
 .wcard.green{--g1:#19a35d;--g2:#0e6b3c;--g3:#053a20}
@@ -617,29 +617,54 @@ html.potato .puzbeam{display:none}
   #tint,.heroT,.chip,.hub-gyro{animation:none}
   #about .braille,.puzbeam{display:none}
   .lockcard .sil{opacity:.14;animation:none}
-    .wheel-stage{min-height:430px;border-radius:20px}
-  .wheel-hub{left:8px;width:54px;height:auto;gap:8px;align-items:center}
-  .hub-axle{width:52px;height:52px;flex:none}
+    .wheel-stage{
+    min-height:0;border-radius:22px;margin:0 -4px;
+    display:flex;flex-direction:column;align-items:stretch;
+    padding:14px 10px 12px;gap:10px;
+  }
+  .wheel-gridbg{opacity:.14}
+  .hub-spoke{
+    position:absolute;left:35px;top:40px;bottom:54px;width:2px;height:auto;margin:0;
+    background:linear-gradient(180deg,var(--wg1),color-mix(in srgb,var(--wg1) 35%,transparent) 85%,transparent);
+    transform:none!important;
+  }
+  .wheel-hub{
+    position:relative;left:auto;top:auto;transform:none;
+    width:100%;height:auto;display:flex;flex-direction:row;align-items:center;justify-content:space-between;
+    gap:10px;padding:0 2px;pointer-events:auto;
+  }
+  .hub-axle{width:54px;height:54px;flex:none}
   .hub-core{width:46px;height:46px;flex:none}
   .hub-core img{width:24px;height:24px}
   .hub-idx{display:none}
-  .hub-dots{display:none}
-  .hub-ctrls{flex-direction:column;gap:5px;margin-top:4px}
-  .hub-btn{width:34px;height:28px;padding:0;font-size:11px;border-radius:50%}
-  #wPlay{font-size:10px}
-  .hub-spoke{left:54px;width:18px}
-  .wheel-track{margin-left:70px;margin-right:10px;height:410px}
-  .wcard{padding:15px 15px 14px;height:316px;margin-top:-158px;border-radius:18px}
-  .wcard-top{gap:10px}
-  .wcard .appicon,.wcard .imgwrap.ic{width:44px;height:44px;flex:none}
-  .wcard h3{font-size:17.5px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .wcard .chiprow{gap:5px;margin-top:5px;flex-wrap:nowrap;overflow:hidden}
-  .wcard .chip.mini{padding:2px 7px;font-size:10px;white-space:nowrap;flex:none}
-  .wcard-desc{font-size:12.5px;line-height:1.4;margin:7px 0 6px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-  .wcard-feats{display:flex;gap:6px;margin:2px 0 8px}
-  .wfeat{flex:1;padding:7px 10px;min-width:0}
-  .wfeat:nth-child(2),.wfeat:nth-child(3){display:none}
-  .wcard-foot .btn{padding:7px 12px;font-size:12px}
+  .hub-dots{
+    position:static;inset:auto;display:flex;align-items:center;gap:5px;flex:1;justify-content:center;pointer-events:auto;
+  }
+  .hub-dot{
+    position:static;margin:0;width:26px;height:26px;font-size:10.5px;transform:none!important;flex:none;
+  }
+  .hub-dot.on{transform:scale(1.12)!important}
+  .hub-ctrls{flex-direction:row;gap:5px;margin:0;flex:none}
+  .hub-btn{width:30px;height:30px;padding:0;font-size:12px;border-radius:50%}
+  #wPlay{font-size:10.5px}
+  .wheel-track{
+    margin:0 0 0 14px;height:430px;flex:none;width:calc(100% - 14px);
+  }
+  .wcard{
+    padding:16px 16px 15px;min-height:0;height:auto;border-radius:18px;gap:8px;
+  }
+  .wcard-top{gap:12px;align-items:flex-start}
+  .wcard .appicon,.wcard .imgwrap.ic{width:48px;height:48px;flex:none}
+  .wcard h3{font-size:19px;line-height:1.18;white-space:normal;overflow:visible}
+  .wcard .chiprow{gap:5px;margin-top:5px;flex-wrap:wrap;overflow:visible}
+  .wcard .chip.mini{padding:3px 8px;font-size:10.5px;white-space:nowrap}
+  .wcard-desc{font-size:13px;line-height:1.45;margin:2px 0;display:block;overflow:visible}
+  .wcard-feats{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:2px 0 4px}
+  .wfeat{padding:8px 10px;min-width:0}
+  .wfeat b{font-size:11.5px}
+  .wfeat span{font-size:11px;line-height:1.32}
+  .wfeat:nth-child(3){display:none}
+  .wcard-foot .btn{padding:8px 14px;font-size:12.5px}
   .wcard-hint{display:none}
   #celHelp{right:14px;bottom:14px}
 }
@@ -685,7 +710,7 @@ html.potato .puzbeam{display:none}
 <section class="view" id="view-home">
   <div class="hero" id="hero">
     <div class="hlayer base"><h1 class="heroT">CelSuite</h1></div>
-    <canvas id="paintCv" aria-hidden="true"></canvas>
+    <div class="hlayer liquid" id="liquid"><h1 class="heroT">CelSuite</h1></div>
     <div class="reveal" id="revealLine" data-type="text" data-speed="42">By HenryJayz :)</div>
     <div class="cue" id="cue" role="button" aria-label="Scroll down to The Suite">SCROLL</div>
   </div>
@@ -1183,18 +1208,24 @@ window.SUITE_WHEEL=(function(){
 
   function renderCards(){
     const mob=matchMedia("(max-width:768px)").matches;
-    const rx=mob?26:165,ry=mob?172:220;
+    const rx=mob?18:165,ry=mob?205:225;
+    const track=$("wheelTrack");
+    const activeH=cards[activeIdx]?cards[activeIdx].offsetHeight:360;
+    if(track){
+      const needH=Math.max(mob?380:540,activeH+(mob?76:130));
+      if(Math.abs((track._h||0)-needH)>6){track._h=needH;track.style.height=needH+"px"}
+    }
     for(let i=0;i<N;i++){
       const c=cards[i],d=wrap(i*STEP-curAngle),ad=Math.abs(d);
       if(ad>104){c.style.opacity="0";c.style.pointerEvents="none";continue}
       const rad=d*Math.PI/180;
       const tx=(Math.cos(rad)-1)*rx;
       const ty=Math.sin(rad)*ry;
-      const rz=d*(mob?0.15:0.32);
-      const sc=Math.max(mob?0.80:0.66,1-ad*(mob?0.0024:0.0032));
-      const op=ad<8?1:Math.max(0,0.68-Math.pow(ad/98,1.55)*0.68);
+      const rz=d*(mob?0.12:0.32);
+      const sc=Math.max(mob?0.84:0.66,1-ad*(mob?0.0020:0.0032));
+      const op=ad<8?1:Math.max(0,0.52-Math.pow(ad/94,1.6)*0.52);
       const bl=ad>14?Math.min(2.4,(ad-14)*0.028):0;
-      c.style.transform=`translate3d(${tx.toFixed(1)}px,${ty.toFixed(1)}px,0) rotateZ(${rz.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
+      c.style.transform=`translate3d(${tx.toFixed(1)}px,calc(-50% + ${ty.toFixed(1)}px),0) rotateZ(${rz.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
       c.style.opacity=op.toFixed(3);
       c.style.filter=bl>0.2?`blur(${bl.toFixed(1)}px)`:"none";
       c.style.zIndex=String(Math.round(100-ad));
@@ -1202,7 +1233,7 @@ window.SUITE_WHEEL=(function(){
     }
     hubTicks.style.transform=`rotate(${(-curAngle*1.4).toFixed(1)}deg)`;
     const nearest=Math.round(((curAngle%360)+360)%360/STEP)%N;
-    hubSpoke.style.transform=`rotate(${(wrap(activeIdx*STEP-curAngle)*0.32).toFixed(2)}deg)`;
+    if(!mob)hubSpoke.style.transform=`rotate(${(wrap(activeIdx*STEP-curAngle)*0.32).toFixed(2)}deg)`;
     if(neq(nearest,activeIdx)&&Math.abs(targetAngle-curAngle)<18){activeIdx=nearest;applyPalette(activeIdx)}
   }
 
@@ -1749,164 +1780,80 @@ function pitFrame(t){
   }
 }
 
-/* ===== WET-PAINT 2D CANVAS HERO ENGINE (100% Glitch-Free Curved L-Brush) ===== */
-const hero=$("hero"),paintCv=$("paintCv"),ctx=paintCv.getContext("2d");
-const baseH1=hero.querySelector(".base .heroT");
-let ltime=0,heroW=0,heroH=0,heroDpr=1,heroOn=false;
-const TRAIL_LIFE=860,TRAIL_MAX=26;
-const LSq={
-  tx:-300,ty:-300,hx:-300,hy:-300,trail:[],
-  inside:false,raf:0,centered:false,glideT:0,returning:false,returnStart:0,returnFrom:{x:0,y:0}
-};
-function heroMeasure(){
-  const r=hero.getBoundingClientRect();
-  heroW=Math.max(1,r.width||innerWidth);
-  heroH=Math.max(1,r.height||innerHeight);
-  heroDpr=Math.min(2,window.devicePixelRatio||1);
-  paintCv.width=Math.round(heroW*heroDpr);
-  paintCv.height=Math.round(heroH*heroDpr);
-}
+/* MiMo liquid hero - Midori-proof zero-stall polygon engine */
+const hero=$("hero"),liquid=$("liquid");
+let ltime=0,heroW=0,heroH=0,heroOn=false;
+const LSq={tx:-300,ty:-300,pts:Array.from({length:6},()=>({x:-300,y:-300})),inside:false,raf:0,centered:false,glideT:0,returning:false,returnStart:0,returnFrom:{x:0,y:0}};
+const SEG=MOBILE?18:28;
+const HERO_PTS=new Array((SEG+1)*2);
+function heroMeasure(){const r=hero.getBoundingClientRect();heroW=r.width||innerWidth;heroH=r.height||innerHeight}
 heroMeasure();
 if(typeof ResizeObserver==="function")new ResizeObserver(heroMeasure).observe(hero);
 new IntersectionObserver(es=>{heroOn=es[0].isIntersecting;liquidKick()},{rootMargin:"5%"}).observe(hero);
 function liquidKick(){if(not(LSq.raf)&&not(IDLE.on)&&not(document.hidden)&&heroOn)LSq.raf=requestAnimationFrame(liquidFrame)}
 function liquidCenter(){LSq.tx=heroW/2;LSq.ty=heroH*.46}
-
-function pushBrushStamp(x,y,now){
-  const tr=LSq.trail;
-  if(!tr.length){tr.push({x,y,t:now});return}
-  const dx=x-tr[0].x,dy=y-tr[0].y,dist=Math.hypot(dx,dy);
-  if(dist>=14){
-    const steps=Math.min(6,Math.floor(dist/16));
-    const sx=tr[0].x,sy=tr[0].y;
-    for(let s=1;s<=steps;s++){
-      const f=s/steps;
-      tr.unshift({x:sx+dx*f,y:sy+dy*f,t:now});
-    }
-    if(tr.length>TRAIL_MAX)tr.length=TRAIL_MAX;
-  }
-}
-
-function drawPaintCanvas(now){
-  if(!ctx||heroW<2||heroH<2)return;
-  ctx.setTransform(heroDpr,0,0,heroDpr,0,0);
-  ctx.clearRect(0,0,heroW,heroH);
-
-  const baseR=Math.min(heroW,heroH)*(MOBILE?0.34:0.30);
-  const g=LSq.glideT?Math.max(0,1-(now-LSq.glideT)/1100):0;
-  const amp=1+g*1.2;
-
-  /* 1. Draw solid white mask of the curved paint stroke + wobbling head puddle */
-  ctx.fillStyle="#fff";
-  ctx.strokeStyle="#fff";
-  ctx.lineCap="round";
-  ctx.lineJoin="round";
-
-  /* Build active path points from newest (head) -> oldest (tail) */
-  const pts=[{x:LSq.hx,y:LSq.hy,age:0}];
-  for(let i=0;i<LSq.trail.length;i++){
-    const age=now-LSq.trail[i].t;
-    if(age<=TRAIL_LIFE)pts.push({x:LSq.trail[i].x,y:LSq.trail[i].y,age});
-  }
-
-  /* Organic wobbling head blob */
-  const seg=MOBILE?24:34;
-  ctx.beginPath();
-  for(let i=0;i<=seg;i++){
-    const th=(i/seg)*Math.PI*2;
-    const wob=(Math.sin(th*6+ltime*2.5)*11+Math.cos(th*4-ltime*1.8)*6)*amp;
-    const r=Math.max(40,baseR*0.92+wob);
-    const px=LSq.hx+r*Math.cos(th),py=LSq.hy+r*Math.sin(th);
-    if(i===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);
-  }
-  ctx.closePath();
-  ctx.fill();
-
-  /* Smooth tapered quadratic brush segments along the L/S/U trail */
-  if(pts.length>=2){
-    for(let i=0;i<pts.length-1;i++){
-      const p0=pts[i],p1=pts[i+1];
-      const u=i/Math.max(1,pts.length-1);
-      const fade=Math.max(0,1-p1.age/TRAIL_LIFE);
-      const w=Math.max(24,baseR*1.65*(1-0.68*Math.pow(u,0.75))*Math.pow(fade,0.55));
-      ctx.lineWidth=w;
-      ctx.beginPath();
-      if(i===0){
-        ctx.moveTo(p0.x,p0.y);
-        ctx.lineTo((p0.x+p1.x)*0.5,(p0.y+p1.y)*0.5);
-      }else{
-        const pm=pts[i-1];
-        ctx.moveTo((pm.x+p0.x)*0.5,(pm.y+p0.y)*0.5);
-        ctx.quadraticCurveTo(p0.x,p0.y,(p0.x+p1.x)*0.5,(p0.y+p1.y)*0.5);
-      }
-      ctx.stroke();
-    }
-    const last=pts[pts.length-1],prev=pts[pts.length-2];
-    const fadeLast=Math.max(0,1-last.age/TRAIL_LIFE);
-    ctx.lineWidth=Math.max(18,baseR*0.48*Math.pow(fadeLast,0.6));
-    ctx.beginPath();
-    ctx.moveTo((prev.x+last.x)*0.5,(prev.y+last.y)*0.5);
-    ctx.lineTo(last.x,last.y);
-    ctx.stroke();
-  }
-
-  /* 2. Composite live HSL radial paint fill + inverted dark-accent CelSuite title inside the paint */
-  ctx.globalCompositeOperation="source-in";
-  const hue=getComputedStyle(document.documentElement).getPropertyValue("--h").trim()||"352";
-  const grad=ctx.createRadialGradient(heroW*0.5,heroH*0.45,0,heroW*0.5,heroH*0.45,Math.max(heroW,heroH)*0.65);
-  grad.addColorStop(0,`hsl(${hue} 92% 64%)`);
-  grad.addColorStop(0.45,`hsl(${hue} 82% 56%)`);
-  grad.addColorStop(0.85,`hsl(${hue} 74% 46%)`);
-  ctx.fillStyle=grad;
-  ctx.fillRect(0,0,heroW,heroH);
-
-  /* Draw CelSuite wordmark inside paint aligned to .base .heroT */
-  const cs=getComputedStyle(baseH1);
-  ctx.font=`${cs.fontWeight||400} ${cs.fontSize} ${cs.fontFamily}`;
-  ctx.textAlign="center";
-  ctx.textBaseline="middle";
-  ctx.fillStyle=`hsl(${hue} 70% 12%)`;
-  ctx.fillText("CelSuite",heroW/2,heroH/2);
-  ctx.globalCompositeOperation="source-over";
-}
-
-function liquidFrame(now){
+function liquidFrame(){
   LSq.raf=0;
   if(IDLE.on||document.hidden||not(heroOn))return;
   if(not(MOBILE&&performance.now()-lastScrollT<140)){
     ltime+=.05;
-    if(not(LSq.centered)){liquidCenter();LSq.hx=LSq.tx;LSq.hy=LSq.ty;LSq.trail=[{x:LSq.hx,y:LSq.hy,t:now}];LSq.centered=true}
-    if(LSq.glideT&&(now-LSq.glideT)>=1100)LSq.glideT=0;
+    if(not(LSq.centered)){liquidCenter();LSq.pts.forEach(p=>{p.x=LSq.tx;p.y=LSq.ty});LSq.centered=true}
+    const g=LSq.glideT?Math.max(0,1-(performance.now()-LSq.glideT)/1100):0;
+    if(LSq.glideT&&not(g))LSq.glideT=0;
     if(LSq.returning){
-      const elapsed=now-LSq.returnStart;
+      const elapsed=performance.now()-LSq.returnStart;
       const prog=Math.min(1,elapsed/900);
       const eased=prog<.5?2*prog*prog:1-Math.pow(-2*prog+2,2)/2;
       LSq.tx=LSq.returnFrom.x+(heroW/2-LSq.returnFrom.x)*eased;
       LSq.ty=LSq.returnFrom.y+(heroH*.46-LSq.returnFrom.y)*eased;
       if(prog>=1){LSq.returning=false;LSq.glideT=0}
     }
-    LSq.hx+=(LSq.tx-LSq.hx)*0.48;
-    LSq.hy+=(LSq.ty-LSq.hy)*0.48;
-    pushBrushStamp(LSq.hx,LSq.hy,now);
-    while(LSq.trail.length>1&&(now-LSq.trail[LSq.trail.length-1].t)>TRAIL_LIFE)LSq.trail.pop();
-    drawPaintCanvas(now);
+    for(let i=0;i<6;i++){
+      const target=i===0?{x:LSq.tx,y:LSq.ty}:LSq.pts[i-1];
+      const damping=(.72-.04*i)*(1-g*.42);
+      LSq.pts[i].x+=(target.x-LSq.pts[i].x)*damping;
+      LSq.pts[i].y+=(target.y-LSq.pts[i].y)*damping;
+    }
+    const fp=LSq.pts[0],lp=LSq.pts[5];
+    const angle=Math.atan2(fp.y-lp.y,fp.x-lp.x);
+    const baseRadius=Math.min(heroW,heroH)*.34;
+    const amp=1+g*1.6;
+    let k=0;
+    /* Integer-rounded coordinates prevent CSS polygon string GC stalls in Midori Browser */
+    for(let i=0;i<=SEG;i++){
+      const theta=angle-Math.PI/2+(Math.PI*i/SEG);
+      const ripple=(Math.sin(theta*6+ltime*2.5)*14+Math.cos(theta*4-ltime*1.8)*8)*amp;
+      const r=Math.max(50,baseRadius+ripple);
+      HERO_PTS[k++]=`${Math.round(fp.x+r*Math.cos(theta))}px ${Math.round(fp.y+r*Math.sin(theta))}px`;
+    }
+    for(let i=0;i<=SEG;i++){
+      const theta=angle+Math.PI/2+(Math.PI*i/SEG);
+      const ripple=(Math.sin(theta*6+ltime*2.5)*14+Math.cos(theta*4-ltime*1.8)*8)*amp;
+      const r=Math.max(50,baseRadius+ripple);
+      HERO_PTS[k++]=`${Math.round(lp.x+r*Math.cos(theta))}px ${Math.round(lp.y+r*Math.sin(theta))}px`;
+    }
+    liquid.style.clipPath=`polygon(${HERO_PTS.join(",")})`;
   }
   LSq.raf=requestAnimationFrame(liquidFrame);
 }
 function liquidSet(cx,cy){
   if(IDLE.on&&not(document.hidden))setIdle(false);
-  const r=hero.getBoundingClientRect();
-  LSq.tx=cx-r.left;
-  LSq.ty=cy-r.top;
-  LSq.inside=true;LSq.returning=false;liquidKick();
+  LSq.tx=cx;
+  LSq.ty=cy+scrollY;
+  LSq.inside=true;
+  LSq.returning=false;
+  liquidKick();
 }
 hero.addEventListener("pointermove",e=>liquidSet(e.clientX,e.clientY),{passive:true});
 hero.addEventListener("mousemove",e=>liquidSet(e.clientX,e.clientY),{passive:true});
 hero.addEventListener("pointerenter",e=>{
   if(IDLE.on&&not(document.hidden))setIdle(false);
-  const r=hero.getBoundingClientRect();
-  LSq.tx=e.clientX-r.left;LSq.ty=e.clientY-r.top;LSq.inside=true;LSq.returning=false;LSq.glideT=0;
-  if(not(LSq.centered)){LSq.hx=LSq.tx;LSq.hy=LSq.ty;LSq.trail=[{x:LSq.hx,y:LSq.hy,t:performance.now()}];LSq.centered=true}
+  LSq.tx=e.clientX;
+  LSq.ty=e.clientY+scrollY;
+  LSq.inside=true;
+  LSq.returning=false;
+  LSq.glideT=0;
+  if(not(LSq.centered)){LSq.pts.forEach(p=>{p.x=LSq.tx;p.y=LSq.ty});LSq.centered=true}
   liquidKick();
 },{passive:true});
 function liquidLeave(){LSq.inside=false;LSq.glideT=performance.now();LSq.returning=true;LSq.returnStart=performance.now();LSq.returnFrom={x:LSq.tx,y:LSq.ty}}
@@ -1914,10 +1861,12 @@ hero.addEventListener("pointerleave",liquidLeave,{passive:true});
 hero.addEventListener("mouseleave",liquidLeave,{passive:true});
 hero.addEventListener("touchmove",e=>{LSq.inside=true;LSq.returning=false;LSq.glideT=0;liquidSet(e.touches[0].clientX,e.touches[0].clientY)},{passive:true});
 hero.addEventListener("touchend",liquidLeave,{passive:true});
-addEventListener("resize",()=>{heroMeasure();if(LSq.centered)liquidCenter()},{passive:true});
-if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(heroOn)liquidKick()});
+addEventListener("resize",()=>{if(LSq.centered)liquidCenter()},{passive:true});
 if(not(REDUCED))liquidKick();
-setTimeout(()=>{$("revealLine").classList.add("on");if(window.TYPEWRITER)TYPEWRITER.play($("revealLine"))},700);
+setTimeout(()=>{
+  $("revealLine").classList.add("on");
+  if(window.TYPEWRITER)TYPEWRITER.play($("revealLine"));
+},700);
 $("cue").addEventListener("click",()=>doScroll("apps"));
 
 const VIEWS={home:"view-home","app/p2p":"view-p2p","app/celas":"view-celas","app/explorer":"view-explorer","app/vhs":"view-vhs","app/quis":"view-quis","app/cellium":"view-cellium"};
