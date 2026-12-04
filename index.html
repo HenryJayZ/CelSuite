@@ -1450,7 +1450,22 @@ flogo.addEventListener("click",()=>{
   flogo.classList.remove("spin");void flogo.offsetWidth;flogo.classList.add("spin");
 });
 
-const mobNote=$("mobNote");if(mobNote)mobNote.addEventListener("click",()=>{mobNote.style.animation="none";mobNote.style.opacity="0";mobNote.style.transform="scale(.86)";setTimeout(()=>{mobNote.style.display="none"},220)});
+const mobNote=$("mobNote");
+if(mobNote)mobNote.addEventListener("click",()=>{
+  mobNote.style.pointerEvents="none";
+  mobNote.style.animation="none";
+  if(mobNote.animate){
+    mobNote.animate([
+      {transform:"translate3d(0,0,0) rotate(0deg) scale(1)",opacity:1},
+      {transform:"translate3d(10px,4px,0) rotate(3deg) scale(.94)",opacity:1,offset:.18},
+      {transform:"translate3d(-150px,-56px,0) rotate(-14deg) scale(.62)",opacity:0}
+    ],{duration:380,easing:"cubic-bezier(.55,0,1,.45)",fill:"forwards"});
+    setTimeout(()=>{mobNote.style.display="none"},400);
+  }else{
+    mobNote.style.opacity="0";mobNote.style.transform="translate3d(-120px,-40px,0) scale(.6)";
+    setTimeout(()=>{mobNote.style.display="none"},300);
+  }
+});
 const burger=$("burger"),sheet=$("sheet");
 function closeSheet(){sheet.classList.remove("open");burger.classList.remove("open")}
 burger.onclick=e=>{e.stopPropagation();sheet.classList.toggle("open");burger.classList.toggle("open")};
@@ -1866,19 +1881,21 @@ function pitFrame(t){
 
 /* MiMo liquid hero - Midori-proof zero-stall polygon engine */
 const hero=$("hero"),liquid=$("liquid");
-let ltime=0,heroW=0,heroH=0,heroOn=false;
+let ltime=0,heroW=0,heroH=0,heroOn=true;
 const LSq={tx:-300,ty:-300,pts:Array.from({length:6},()=>({x:-300,y:-300})),inside:false,raf:0,centered:false,glideT:0,returning:false,returnStart:0,returnFrom:{x:0,y:0}};
 const SEG=28;
 const HERO_PTS=new Array((SEG+1)*2);
 function heroMeasure(){const r=hero.getBoundingClientRect();heroW=r.width||innerWidth;heroH=r.height||innerHeight}
 heroMeasure();
 if(typeof ResizeObserver==="function")new ResizeObserver(heroMeasure).observe(hero);
-new IntersectionObserver(es=>{heroOn=es[0].isIntersecting;liquidKick()},{rootMargin:"5%"}).observe(hero);
-function liquidKick(){if(not(LSq.raf)&&not(IDLE.on)&&not(document.hidden)&&heroOn)LSq.raf=requestAnimationFrame(liquidFrame)}
+new IntersectionObserver(es=>{heroOn=es[0].isIntersecting;if(heroOn)liquidKick()},{rootMargin:"5%"}).observe(hero);
+function liquidKick(){if(not(LSq.raf)&&not(document.hidden)&&heroOn)LSq.raf=requestAnimationFrame(liquidFrame)}
+WAKE.push(liquidKick);
+document.addEventListener("visibilitychange",()=>{if(not(document.hidden))liquidKick()});
 function liquidCenter(){LSq.tx=heroW/2;LSq.ty=heroH*.5}
 function liquidFrame(){
   LSq.raf=0;
-  if(IDLE.on||document.hidden||not(heroOn))return;
+  if(document.hidden||not(heroOn))return;
   {
     ltime+=.05;
     if(not(LSq.centered)){liquidCenter();LSq.pts.forEach(p=>{p.x=LSq.tx;p.y=LSq.ty});LSq.centered=true}
