@@ -55,9 +55,9 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 @keyframes pitScroll{0%{opacity:.36}77%,100%{opacity:.96}}
 #tint{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(120% 80% at 50% -10%,hsl(var(--h) 85% 55% / .14),transparent 60%),radial-gradient(90% 60% at 50% 110%,hsl(var(--h) 85% 40% / .12),transparent 60%);animation:tintBreath 12s ease-in-out infinite alternate;will-change:opacity}
 @keyframes tintBreath{0%{opacity:.76}100%{opacity:1}}
-.mobnote{position:fixed;top:56px;left:10px;z-index:49;display:none;font-size:10.5px;font-weight:600;color:#000;background:hsl(0 0% 100% / .88);padding:3px 9px;border-radius:99px;pointer-events:none;animation:mobPulse 3.2s ease-in-out infinite}
+.mobnote{position:fixed;top:56px;left:10px;z-index:149;display:none;font-size:10.5px;font-weight:600;color:#000;background:hsl(0 0% 100% / .88);padding:3px 9px;border-radius:99px;pointer-events:none;animation:mobPulse 3.2s ease-in-out infinite}
 @keyframes mobPulse{0%,100%{transform:translateY(0);opacity:.88}50%{transform:translateY(2px);opacity:1}}
-#nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;gap:14px;padding:10px 22px;background:var(--glass);backdrop-filter:blur(14px) saturate(1.25);-webkit-backdrop-filter:blur(14px) saturate(1.25);border-bottom:1px solid var(--line);transform:translateZ(0)}
+#nav{position:fixed;top:0;left:0;right:0;z-index:150;display:flex;align-items:center;gap:14px;padding:10px 22px;background:var(--glass);backdrop-filter:blur(14px) saturate(1.25);-webkit-backdrop-filter:blur(14px) saturate(1.25);border-bottom:1px solid var(--line);transform:translateZ(0)}
 .logo{display:flex;align-items:center;gap:10px;transition:transform .3s cubic-bezier(.2,1.4,.3,1)}
 .logo:hover{transform:scale(1.04)}
 .logo img{width:34px;height:34px;border-radius:50%;box-shadow:0 0 14px var(--glow)}
@@ -81,7 +81,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 #burger.open span:nth-child(1){transform:translateY(6px) rotate(45deg)}
 #burger.open span:nth-child(2){opacity:0}
 #burger.open span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
-.sheet{position:fixed;top:60px;left:10px;right:10px;z-index:56;background:hsl(var(--h) 42% 9% / .95);border:1px solid var(--line);border-radius:16px;padding:10px;display:flex;flex-direction:column;gap:2px;transform:translateY(-14px);opacity:0;pointer-events:none;transition:.25s cubic-bezier(.16,1,.3,1);box-shadow:0 18px 50px -18px #000}
+.sheet{position:fixed;top:60px;left:10px;right:10px;z-index:156;background:hsl(var(--h) 42% 9% / .95);border:1px solid var(--line);border-radius:16px;padding:10px;display:flex;flex-direction:column;gap:2px;transform:translateY(-14px);opacity:0;pointer-events:none;transition:.25s cubic-bezier(.16,1,.3,1);box-shadow:0 18px 50px -18px #000}
 .sheet.open{transform:none;opacity:1;pointer-events:auto}
 .sheet a{padding:13px 14px;border-radius:10px;font-size:15px;color:var(--ink);display:flex;align-items:center;gap:10px;transition:background .2s,transform .2s}
 .sheet a:hover{background:hsl(var(--h) 60% 50% / .16);transform:translateX(5px)}
@@ -104,7 +104,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 .suite-sep .sep-node{position:relative;z-index:1;width:24px;height:24px;border-radius:50%;background:hsl(var(--h) 44% 9% / .92);border:1px solid var(--acc);box-shadow:0 0 16px var(--glow),inset 0 0 8px var(--glow);display:flex;align-items:center;justify-content:center;color:var(--acc);font-size:10px;line-height:1;animation:sepPulse 3s ease-in-out infinite alternate}
 @keyframes sepGlide{0%{background-position:180% 0;opacity:0}20%{opacity:.95}80%{opacity:.95}100%{background-position:-80% 0;opacity:0}}
 @keyframes sepPulse{0%{transform:scale(.94);box-shadow:0 0 10px var(--glow)}100%{transform:scale(1.08);box-shadow:0 0 20px var(--glow)}}
-.blk{max-width:1120px;margin:0 auto;padding:clamp(52px,9vw,88px) clamp(14px,3vw,22px) 10px}
+.blk{max-width:1120px;margin:0 auto;padding:clamp(52px,9vw,88px) clamp(14px,3vw,22px) 10px;position:relative;z-index:1}
 @supports (content-visibility: auto){
   #changelog{content-visibility:auto;contain-intrinsic-size:auto 560px}
 }
@@ -206,7 +206,7 @@ footer .imgwrap.round .flogo{margin:0;width:100%;height:100%}
 .lockico{opacity:.85;color:var(--acc);transform-origin:50% 65%;animation:lockWiggle 3.6s ease-in-out infinite}
 @keyframes lockWiggle{0%,82%,100%{transform:rotate(0deg) scale(1)}88%{transform:rotate(-10deg) scale(1.08)}94%{transform:rotate(10deg) scale(1.08)}}
 /* ===== MAGNETIC LIQUID CURSOR v3 ===== */
-html.cursor-on,html.cursor-on *,html.cursor-on a,html.cursor-on button,html.cursor-on .hero,html.cursor-on .wslice{cursor:none}
+html.cursor-on,html.cursor-on *,html.cursor-on a,html.cursor-on button,html.cursor-on .hero,html.cursor-on .wslice,html.cursor-on .appcard{cursor:none}
 html.cursor-on input,html.cursor-on textarea,html.cursor-on select,html.cursor-on [contenteditable="true"]{cursor:auto}
 #magDot,#magBlob,#magRing,.magGhost,#magPop{position:fixed;left:0;top:0;z-index:9999;pointer-events:none;border-radius:50%;opacity:0}
 html.cursor-on #magDot,html.cursor-on #magBlob,html.cursor-on #magRing{opacity:1;transition:opacity .25s}
@@ -334,10 +334,39 @@ html.potato .puzbeam{display:none}
 @keyframes celMarqL{0%{transform:translate3d(0,0,0)}100%{transform:translate3d(-50%,0,0)}}
 @keyframes celMarqR{0%{transform:translate3d(-50%,0,0)}100%{transform:translate3d(0,0,0)}}
 
+
+/* ===== CLASSIC PUZZLE MODE TOGGLE & RESTORED SUITE CARDS ===== */
+.suite-top{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.suite-sw{display:inline-flex;align-items:center;gap:4px;padding:4px;border-radius:99px;border:1px solid var(--line);background:hsl(var(--h) 42% 9% / .78);margin-bottom:20px}
+.suite-sw button{padding:7px 14px;border-radius:99px;font-size:12.5px;font-weight:600;color:var(--sub);display:inline-flex;align-items:center;gap:6px;transition:background .25s,color .25s,transform .2s,box-shadow .25s}
+.suite-sw button:hover{color:var(--ink)}
+.suite-sw button.on{background:var(--acc);color:#fff;box-shadow:0 4px 16px -4px var(--glow)}
+.grid2.puz-on{gap:0}
+.pz.suite{background:hsl(var(--h) 45% 9% / .86);border-radius:18px}
+.pz.suite::before{content:"";position:absolute;inset:-24%;z-index:0;opacity:.68;will-change:transform;
+  background:radial-gradient(50% 68% at 24% 26%,var(--g1),transparent 74%),radial-gradient(46% 60% at 78% 32%,var(--g2),transparent 72%),radial-gradient(62% 76% at 52% 88%,var(--g3),transparent 74%);
+  animation:fluid 18s ease-in-out infinite alternate}
+.pz.suite::after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(0,0,0,.52));box-shadow:inset 0 1px 0 hsl(var(--h) 80% 75% / .18);border-radius:18px}
+.pz>.appcard{height:100%;position:relative;z-index:1}
+.appcard{position:relative;padding:clamp(24px,4vw,32px);cursor:pointer}
+.appcard .imgwrap.ic{width:74px;height:74px}
+.pz.green,.appcard.green{--g1:#19a35d;--g2:#0e6b3c;--g3:#053a20}
+.pz.gold,.appcard.gold{--g1:#f39c12;--g2:#8a6a08;--g3:#4a3403}
+.pz.steel,.appcard.steel{--g1:#f5f5f5;--g2:#9aa0a6;--g3:#33383d}
+.pz.cyan,.appcard.cyan{--g1:#00e5ff;--g2:#00838f;--g3:#003d42}
+.pz.orange,.appcard.orange{--g1:#ff7a18;--g2:#c2410c;--g3:#431407}
+.pz.violet,.appcard.violet{--g1:#9333ea;--g2:#7c3aed;--g3:#3b0764}
+.appcard .appicon{width:74px;height:74px;filter:drop-shadow(0 8px 14px rgba(0,0,0,.5));transition:transform .35s cubic-bezier(.2,1.4,.3,1)}
+.appcard:hover .appicon{transform:scale(1.08) rotate(-4deg)}
+.appcard h3{font-family:var(--disp);font-size:clamp(21px,3vw,26px);margin:16px 0 4px;transition:color .25s,text-shadow .25s}
+.appcard:hover h3{color:#fff;text-shadow:0 0 16px var(--glow)}
+.appcard p{color:var(--sub);font-size:clamp(13px,2.6vw,14.5px);margin:10px 0 18px;transition:color .25s}
+.appcard:hover p{color:var(--ink)}
+
 /* ===== COMPACT LEFT-JOINED ROTARY WHEEL v3 (The Suite) ===== */
 .wheel-stage{
   --wg1:#19a35d;--wg2:#0e6b3c;--wg3:#053a20;
-  position:relative;min-height:470px;border-radius:26px;border:1px solid var(--line);
+  position:relative;z-index:1;isolation:isolate;min-height:470px;border-radius:26px;border:1px solid var(--line);
   background:
     radial-gradient(58% 85% at 10% 50%,color-mix(in srgb,var(--wg1) 24%,transparent),transparent 70%),
     radial-gradient(45% 60% at 90% 25%,color-mix(in srgb,var(--wg2) 18%,transparent),transparent 72%),
@@ -377,10 +406,11 @@ html.potato .puzbeam{display:none}
   transition:transform .25s cubic-bezier(.2,1.5,.3,1),box-shadow .3s ease;
 }
 .hub-core:hover{transform:scale(1.08);box-shadow:0 0 34px var(--wg1)}
-.hub-core img{width:38px;height:38px;border-radius:50%;object-fit:cover}
+.hub-core{overflow:hidden;padding:4px}
+.hub-core img{width:34px;height:34px;border-radius:50%;object-fit:cover;flex:none}
 .hub-core.pop img{animation:corePop .5s cubic-bezier(.2,1.6,.3,1)}
 @keyframes corePop{0%{transform:scale(.55) rotate(-18deg);opacity:.3}65%{transform:scale(1.14) rotate(5deg);opacity:1}100%{transform:scale(1) rotate(0deg);opacity:1}}
-.hub-idx{font-family:Consolas,monospace;font-size:10px;letter-spacing:.1em;color:var(--ink);opacity:.86}
+.hub-idx{font-family:Consolas,monospace;font-size:9.5px;letter-spacing:.02em;line-height:1;color:var(--ink);opacity:.9;white-space:nowrap}
 .hub-ctrls{display:flex;align-items:center;gap:5px;pointer-events:auto}
 .hub-btn{
   height:28px;padding:0 10px;border-radius:99px;border:1px solid var(--line);
@@ -495,7 +525,7 @@ html.potato .puzbeam{display:none}
 @keyframes toastPop{0%{opacity:0;transform:translate(-50%,-70%) scale(.85)}18%{opacity:1;transform:translate(-50%,-115%) scale(1.04)}78%{opacity:1;transform:translate(-50%,-135%) scale(1)}100%{opacity:0;transform:translate(-50%,-165%) scale(.96)}}
 
 /* ===== FLOATING "?" APP FINDER WIDGET ===== */
-#celHelp{position:fixed;right:24px;bottom:22px;z-index:85;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+#celHelp{position:fixed;right:24px;bottom:22px;z-index:185;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
 #celHelp.is-hidden{display:none}
 .help-fab-wrap{position:relative;display:inline-flex;align-items:center;justify-content:center}
 #helpFab{width:52px;height:52px;border-radius:50%;background:radial-gradient(circle at 32% 28%,hsl(var(--h) 85% 62%),var(--acc-deep));border:1.5px solid rgba(255,255,255,.32);color:#fff;font-family:var(--disp);font-size:24px;line-height:1;box-shadow:0 12px 30px -8px rgba(0,0,0,.7),0 0 22px var(--glow);display:flex;align-items:center;justify-content:center;transition:transform .28s cubic-bezier(.2,1.5,.3,1),box-shadow .28s ease;animation:helpBob 3.4s ease-in-out infinite}
@@ -552,10 +582,10 @@ html.potato .puzbeam{display:none}
   .chip.dup{display:inline-flex}
   .wheel-stage{min-height:450px;border-radius:22px;margin:0 -4px}
   .wheel-hub{left:6px;width:72px;gap:6px}
-  .hub-axle{width:64px;height:64px}
-  .hub-core{width:46px;height:46px}
-  .hub-core img{width:24px;height:24px}
-  .hub-idx{font-size:8.5px}
+  .hub-axle{width:66px;height:66px}
+  .hub-core{width:54px;height:54px}
+  .hub-core img{width:22px;height:22px}
+  .hub-idx{font-size:8.5px;letter-spacing:0}
   .hub-ctrls{flex-direction:column;gap:4px}
   .hub-btn{width:54px;height:24px;padding:0;font-size:10.5px}
   .hub-spoke{left:62px;width:24px}
@@ -578,6 +608,7 @@ html.potato .puzbeam{display:none}
   #about .braille,.puzbeam{display:none}
   .pz.suite::before{inset:0;will-change:auto;animation:none;opacity:.58;border-radius:18px}
   .lockcard .sil{opacity:.14;animation:none}
+  .pz.suite::before{inset:0;will-change:auto;animation:none;opacity:.58;border-radius:18px}
 }
 @media (max-width:640px){
   .grid2{grid-template-columns:1fr}
@@ -630,8 +661,15 @@ html.potato .puzbeam{display:none}
   <section class="blk" id="apps">
     <h2 class="rv" data-type="text" data-speed="38">The Suite</h2>
     <p class="lead rv selectable"><span data-type="text" data-speed="20">Programs you didn't know you needed &ndash; Premium, offline-first, zero bloat</span><br><span class="vq" data-type="text" data-speed="30">Quick Version Explanation</span></p>
-    <div class="vertable rv selectable">| <b>vXXY.ZZ.&amp;&amp;</b> | XX = Year | Y = Month | Z = Day | &amp;&amp; = Version that Day |</div>
+    <div class="suite-top rv">
+      <div class="vertable selectable">| <b>vXXY.ZZ.&amp;&amp;</b> | XX = Year | Y = Month | Z = Day | &amp;&amp; = Version that Day |</div>
+      <div class="suite-sw" id="suiteMode" role="group" aria-label="The Suite layout mode">
+        <button class="on" type="button" data-mode="wheel">◎ Wheel</button>
+        <button type="button" data-mode="puzzle">❖ Classic Puzzle</button>
+      </div>
+    </div>
     <div class="wheel-stage rv" id="appWheel"></div>
+    <div class="grid2 hidden" id="appGrid"></div>
   </section>
   <section class="blk" id="lab">
     <h2 class="rv" data-type="text" data-speed="38">In The Lab 🔬</h2>
@@ -950,6 +988,24 @@ const mkChip=(s,i,dup)=>`<span class="chip${dup?" dup":""}" style="--cd:${(i*.18
 const r1=STATS.slice(0,5),r2=STATS.slice(5);
 $("stats").innerHTML=`<div class="strip-row r1">${r1.map((s,i)=>mkChip(s,i,false)).join("")}${r1.map((s,i)=>mkChip(s,i,true)).join("")}</div><div class="strip-row r2">${r2.map((s,i)=>mkChip(s,i+5,false)).join("")}${r2.map((s,i)=>mkChip(s,i+5,true)).join("")}</div>`;
 
+
+$("appGrid").innerHTML=APPS.map(a=>`
+  <div class="rv pz suite ${a.cls}" data-tilt>
+    <div class="glare"></div>
+    <article class="appcard ${a.cls}" data-route="${a.route}" style="cursor:pointer">
+      <img class="appicon" src="${a.icon}" alt="" draggable="false">
+      <h3>${escHTML(a.name)}</h3>
+      <div class="chiprow"><span class="chip mini"><b>${escHTML(a.ver)}</b></span>${a.chips.map((c,i)=>`<span class="chip mini" style="--cd:${(i*.22).toFixed(2)}s">${escHTML(c)}</span>`).join("")}</div>
+      <p class="selectable">${escHTML(a.desc)}</p>
+      <div class="row"><span class="btn glow" data-goto="${a.route}" role="link">Open page →</span></div>
+    </article>
+    <div class="puzbeam"></div>
+  </div>`).join("");
+$("appGrid").addEventListener("click",e=>{
+  const card=e.target.closest("[data-route]");
+  if(card&&not(e.target.closest("a,[data-goto]")))navTo(card.dataset.route);
+});
+
 $("labGrid").innerHTML=LAB.map((l,idx)=>`
   <article class="lockcard rv pz lab" data-lab-idx="${idx}" title="Locked in the Lab">
     <div class="glare"></div>
@@ -1019,7 +1075,7 @@ window.SUITE_WHEEL=(function(){
         </svg>
         <button class="hub-core" id="hubCore" type="button" title="Click to pause/resume auto-spin">
           <img id="hubCoreImg" src="${APPS[0].icon}" alt="" draggable="false">
-          <span class="hub-idx" id="hubIdx">01 / 06</span>
+          <span class="hub-idx" id="hubIdx">01/06</span>
         </button>
       </div>
       <div class="hub-ctrls">
@@ -1057,7 +1113,7 @@ window.SUITE_WHEEL=(function(){
     stage.style.setProperty("--wg1",a.accent);
     stage.style.setProperty("--wg2",cs.getPropertyValue("--g2").trim()||a.accent);
     stage.style.setProperty("--wg3",cs.getPropertyValue("--g3").trim()||a.accent);
-    hubCoreImg.src=a.icon;hubIdx.textContent=`0${idx+1} / 0${N}`;
+    hubCoreImg.src=a.icon;hubIdx.textContent=`0${idx+1}/0${N}`;
     hubCore.classList.remove("pop");void hubCore.offsetWidth;hubCore.classList.add("pop");
     hubShock.classList.remove("boom");void hubShock.offsetWidth;hubShock.classList.add("boom");
     hubSpoke.classList.remove("fire");void hubSpoke.offsetWidth;hubSpoke.classList.add("fire");
@@ -1186,6 +1242,35 @@ window.SUITE_WHEEL=(function(){
 
   applyPalette(0);renderCards();
   return{refresh:renderCards,spinTo};
+})();
+
+
+/* ===== SUITE VIEW MODE SWITCHER (Wheel vs Classic Puzzle) ===== */
+(function(){
+  const sw=$("suiteMode"),wheel=$("appWheel"),grid=$("appGrid");
+  if(not(sw)||not(wheel)||not(grid))return;
+  const STORE={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+  function setMode(mode){
+    const isPuz=mode==="puzzle";
+    sw.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.mode===mode));
+    wheel.classList.toggle("hidden",isPuz);
+    grid.classList.toggle("hidden",not(isPuz));
+    STORE.set("cel-suite-mode",mode);
+    if(isPuz){
+      collectRV();
+      if(window.PUZZLE)setTimeout(()=>PUZZLE.refresh(),30);
+    }else{
+      if(window.SUITE_WHEEL)SUITE_WHEEL.refresh();
+    }
+    updateMaxScroll();
+    if(window.CURSOR&&CURSOR.refresh)setTimeout(()=>CURSOR.refresh(),120);
+  }
+  sw.addEventListener("click",e=>{
+    const b=e.target.closest("button[data-mode]");
+    if(b)setMode(b.dataset.mode);
+  });
+  const saved=STORE.get("cel-suite-mode");
+  if(saved==="puzzle")setMode("puzzle");
 })();
 
 /* ============ FLOATING "?" SMART APP FINDER ============ */
@@ -1867,7 +1952,7 @@ loadLog("p2p");
 
 /* ============ PUZZLE ENGINE v4 - Zero-Reflow Pulse & Live Resize ============ */
 window.PUZZLE=(function(){
-  const GRIDS=[["labGrid"]];
+  const GRIDS=[["appGrid"],["labGrid"]];
   const arc=(cx,cy,r,a0,a1,n=8)=>{const p=[];for(let i=0;i<=n;i++){const a=(a0+(a1-a0)*i/n)*Math.PI/180;p.push([cx+r*Math.cos(a),cy+r*Math.sin(a)])}return p};
   const MOB=()=>matchMedia("(max-width:768px)").matches;
   function relPos(el,cont){let x=0,y=0,n=el;while(n&&neq(n,cont)){x+=n.offsetLeft;y+=n.offsetTop;n=n.offsetParent}return{x,y}}
@@ -2104,7 +2189,7 @@ window.PUZZLE=(function(){
       lastTarget=e.target;
       const t=Boolean(lastTarget&&lastTarget.closest&&lastTarget.closest(".selectable,input,textarea"));
       if(neq(t,txt)){txt=t;html.classList.toggle("cursor-text",t)}
-      const mg=not(t)&&Boolean(lastTarget&&lastTarget.closest&&lastTarget.closest("a,button,[data-tilt],.wslice,.lockcard,.pz,#celSb"));
+      const mg=not(t)&&Boolean(lastTarget&&lastTarget.closest&&lastTarget.closest("a,button,[data-tilt],.wslice,.appcard,.lockcard,.pz,#celSb"));
       if(neq(mg,mag)){mag=mg;blob.classList.toggle("mag",mag);ring.classList.toggle("mag",mag)}
     }
     if(hidden)restructure();else wake();
