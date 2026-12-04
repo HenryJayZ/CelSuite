@@ -1753,8 +1753,9 @@ function liquidFrame(){
     }
     const fp=LSq.pts[0],lp=LSq.pts[5];
     const angle=Math.atan2(fp.y-lp.y,fp.x-lp.x);
-    const baseRadius=Math.min(heroW,heroH)*.34;
-    const amp=1+g*1.6;
+    const baseRadius=Math.min(heroW*(heroW<640?.42:.34),heroH*.34);
+    const rScale=Math.min(1,baseRadius/240);
+    const amp=(1+g*1.1)*rScale;
     let k=0;
     /* Integer-rounded coordinates prevent CSS polygon string GC stalls in Midori Browser */
     for(let i=0;i<=SEG;i++){
@@ -1775,18 +1776,21 @@ function liquidFrame(){
 }
 function liquidSet(cx,cy){
   if(IDLE.on&&not(document.hidden))setIdle(false);
-  LSq.tx=cx;
-  LSq.ty=cy+scrollY;
+  const r=hero.getBoundingClientRect();
+  LSq.tx=cx-r.left;
+  LSq.ty=cy-r.top;
   LSq.inside=true;
   LSq.returning=false;
   liquidKick();
 }
-hero.addEventListener("pointermove",e=>liquidSet(e.clientX,e.clientY),{passive:true});
+hero.addEventListener("pointermove",e=>{if(e.pointerType!=="touch")liquidSet(e.clientX,e.clientY)},{passive:true});
 hero.addEventListener("mousemove",e=>liquidSet(e.clientX,e.clientY),{passive:true});
 hero.addEventListener("pointerenter",e=>{
+  if(e.pointerType==="touch")return;
   if(IDLE.on&&not(document.hidden))setIdle(false);
-  LSq.tx=e.clientX;
-  LSq.ty=e.clientY+scrollY;
+  const r=hero.getBoundingClientRect();
+  LSq.tx=e.clientX-r.left;
+  LSq.ty=e.clientY-r.top;
   LSq.inside=true;
   LSq.returning=false;
   LSq.glideT=0;
@@ -1794,10 +1798,12 @@ hero.addEventListener("pointerenter",e=>{
   liquidKick();
 },{passive:true});
 function liquidLeave(){LSq.inside=false;LSq.glideT=performance.now();LSq.returning=true;LSq.returnStart=performance.now();LSq.returnFrom={x:LSq.tx,y:LSq.ty}}
-hero.addEventListener("pointerleave",liquidLeave,{passive:true});
+hero.addEventListener("pointerleave",e=>{if(e.pointerType!=="touch")liquidLeave()},{passive:true});
 hero.addEventListener("mouseleave",liquidLeave,{passive:true});
-hero.addEventListener("touchmove",e=>{LSq.inside=true;LSq.returning=false;LSq.glideT=0;liquidSet(e.touches[0].clientX,e.touches[0].clientY)},{passive:true});
+hero.addEventListener("touchstart",e=>{if(e.touches[0]){LSq.glideT=0;liquidSet(e.touches[0].clientX,e.touches[0].clientY)}},{passive:true});
+hero.addEventListener("touchmove",e=>{if(e.touches[0]){LSq.glideT=0;liquidSet(e.touches[0].clientX,e.touches[0].clientY)}},{passive:true});
 hero.addEventListener("touchend",liquidLeave,{passive:true});
+hero.addEventListener("touchcancel",liquidLeave,{passive:true});
 addEventListener("resize",()=>{if(LSq.centered)liquidCenter()},{passive:true});
 if(not(REDUCED))liquidKick();
 setTimeout(()=>{
