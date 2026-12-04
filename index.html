@@ -670,10 +670,10 @@ html.potato .puzbeam{display:none}
 <main id="root">
 <section class="view" id="view-home">
   <div class="hero" id="hero">
-    <div class="hlayer base"><h1 class="heroT" data-type="text" data-speed="95" data-delay="180" data-caret-ms="2000" data-sync="#liquidHeroT">CelSuite</h1></div>
+    <div class="hlayer base"><h1 class="heroT" id="baseHeroT" data-hero-tw="1" data-speed="95" data-caret-ms="2000" data-sync="#liquidHeroT">CelSuite</h1></div>
     <div class="hlayer liquid" id="liquid"><h1 class="heroT" id="liquidHeroT">CelSuite</h1></div>
-    <div class="reveal" id="revealLine" data-type="text" data-speed="44" data-caret-ms="2000">By HenryJayz :)</div>
-    <div class="cue" id="cue" role="button" aria-label="Scroll down to The Suite" data-type="text" data-speed="85" data-delay="950" data-caret-ms="2000">SCROLL</div>
+    <div class="reveal" id="revealLine" data-hero-tw="1" data-speed="44" data-caret-ms="2000">By HenryJayz :)</div>
+    <div class="cue" id="cue" role="button" aria-label="Scroll down to The Suite" data-hero-tw="1" data-speed="85" data-caret-ms="2000">SCROLL</div>
   </div>
   <div class="strip rv" id="stats"></div>
   <div class="suite-sep rv" aria-hidden="true"><span class="sep-node">❖</span></div>
@@ -1179,7 +1179,7 @@ window.SUITE_WHEEL=(function(){
   const slices=[...stage.querySelectorAll(".wslice")];
   const wPop=$("wPop"),hubTicks=$("hubTicks"),hubProg=$("hubProg"),hubShock=$("hubShock"),hubCore=$("hubCore"),hubCoreImg=$("hubCoreImg"),hubIdx=$("hubIdx"),hubSpoke=$("hubSpoke"),wPlay=$("wPlay");
   let activeIdx=0,popIdx=-1,targetAngle=0,curAngle=0,vel=0,raf=0,onScreen=false,hovered=false,paused=false,autoAcc=0,lastT=performance.now(),lastScrollY=scrollY,hoverTimer=0;
-  const AUTO_MS=4000,wrap=a=>((a%360)+540)%360-180;
+  const AUTO_MS=3000,wrap=a=>((a%360)+540)%360-180;
 
   function applyPalette(idx){
     const a=APPS[idx],cs=getComputedStyle(slices[idx]);
@@ -1538,7 +1538,7 @@ window.TYPEWRITER=(function(){
   function stepJobs(now){
     twRAF=0;
     if(document.hidden||jobs.size===0)return;
-    if(now-lastScrollT<90){
+    if(now-lastScrollT<170){
       twRAF=requestAnimationFrame(stepJobs);
       return;
     }
@@ -1587,7 +1587,7 @@ window.TYPEWRITER=(function(){
     const rawStep=Number(el.dataset.speed)<=6?8:Number(el.dataset.speed)<=16?3:1;
     const step=POTATO?rawStep*2:rawStep;
     const caretMs=el.dataset.caretMs?Number(el.dataset.caretMs):(isHdr?2000:420);
-    const delay=el.dataset.delay?Number(el.dataset.delay):(el.matches("h2")?220:0);
+    const delay=el.dataset.delay?Number(el.dataset.delay):(el.matches("h2")?280:0);
     const doneSpan=document.createElement("span");doneSpan.className="tw-done";
     const caretSpan=document.createElement("span");caretSpan.className="tw-caret";
     const ghostSpan=document.createElement("span");ghostSpan.className="tw-ghost";
@@ -1616,7 +1616,7 @@ window.TYPEWRITER=(function(){
         play(e.target);
       }
     }
-  },{threshold:0.15});
+  },{threshold:0.55,rootMargin:"0px 0px -16% 0px"});
   function observeScope(scope){
     (scope||document).querySelectorAll("[data-type='text']").forEach(el=>{
       if(not(el.dataset.twRaw))el.dataset.twRaw=el.textContent;
@@ -1919,10 +1919,26 @@ hero.addEventListener("touchend",liquidLeave,{passive:true});
 hero.addEventListener("touchcancel",liquidLeave,{passive:true});
 addEventListener("resize",()=>{if(LSq.centered)liquidCenter()},{passive:true});
 if(not(REDUCED))liquidKick();
-setTimeout(()=>{
-  $("revealLine").classList.add("on");
-  if(window.TYPEWRITER)TYPEWRITER.play($("revealLine"));
-},700);
+(function(){
+  const bh=$("baseHeroT"),lh=$("liquidHeroT"),rl=$("revealLine"),cue=$("cue");
+  [bh,lh,rl,cue].forEach(el=>{
+    if(!el)return;
+    const raw=el.dataset.twRaw||(el.dataset.twRaw=el.textContent);
+    el.innerHTML=`<span class="tw-done"></span><span class="tw-ghost">${raw.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]))}</span>`;
+  });
+  let started=false;
+  function runHeroTw(){
+    if(started)return;started=true;
+    setTimeout(()=>{if(window.TYPEWRITER)TYPEWRITER.play(bh)},180);
+    setTimeout(()=>{if(rl)rl.classList.add("on");if(window.TYPEWRITER)TYPEWRITER.play(rl)},820);
+    setTimeout(()=>{if(window.TYPEWRITER)TYPEWRITER.play(cue)},1220);
+  }
+  const readyP=Promise.all([
+    document.readyState==="complete"?Promise.resolve():new Promise(r=>addEventListener("load",r,{once:true})),
+    (document.fonts&&document.fonts.ready)?document.fonts.ready:Promise.resolve()
+  ]);
+  Promise.race([readyP,sleep(750)]).then(()=>requestAnimationFrame(runHeroTw));
+})();
 $("cue").addEventListener("click",()=>doScroll("apps"));
 
 const VIEWS={home:"view-home","app/p2p":"view-p2p","app/celas":"view-celas","app/explorer":"view-explorer","app/vhs":"view-vhs","app/quis":"view-quis","app/cellium":"view-cellium"};
