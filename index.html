@@ -306,7 +306,8 @@ footer small:hover{color:var(--ink)}
 /* ===== 2026 TYPEWRITER ENGINE ===== */
 .tw-done{color:inherit}
 .tw-ghost{opacity:0;pointer-events:none;user-select:none}
-.tw-caret{display:inline-block;width:2px;height:1.05em;vertical-align:-0.15em;margin-left:1px;margin-right:-3px;background:var(--acc);box-shadow:0 0 8px var(--glow);animation:twBlink .65s steps(2,jump-none) infinite}
+.tw-caret{display:inline-block;width:1.5px;height:1.02em;vertical-align:-0.14em;margin-left:2px;margin-right:-3.5px;background:var(--acc);box-shadow:0 0 8px var(--glow);animation:twBlink .65s steps(2,jump-none) infinite;transition:opacity .32s ease}
+.liquid .tw-caret{background:var(--acc-dark);box-shadow:none}
 @keyframes twBlink{50%{opacity:0}}
 /* ===== 2026 ANIMATED +20% EXPANDING SCROLLBAR ENGINE ===== */
 ::-webkit-scrollbar{width:var(--sb-w,10px);height:var(--sb-w,10px)}
@@ -516,13 +517,29 @@ html.potato .puzbeam{display:none}
 .lockcard.denied .lockico{color:#ff5d73!important;animation:lockDeny .38s ease-in-out!important}
 @keyframes lockDeny{0%,100%{transform:rotate(0) scale(1)}20%{transform:rotate(-22deg) scale(1.26)}45%{transform:rotate(22deg) scale(1.26)}70%{transform:rotate(-14deg) scale(1.16)}}
 .lockcard.lab-spot{box-shadow:inset 0 0 0 2px var(--acc),0 0 34px var(--glow)!important}
-.lock-toast{
-  position:fixed;z-index:9500;pointer-events:none;padding:7px 14px;border-radius:99px;
-  background:hsl(var(--h) 46% 10% / .94);border:1px solid #ff5d73;color:#fff;font-size:12.5px;font-weight:600;
-  box-shadow:0 10px 28px -8px rgba(0,0,0,.8),0 0 18px hsl(355 90% 55% / .4);
-  transform:translate(-50%,-100%);animation:toastPop 1.15s cubic-bezier(.16,1,.3,1) forwards;
+.lock-bubble{
+  position:fixed;left:50%;bottom:24px;z-index:9500;pointer-events:none;
+  height:40px;min-width:40px;max-width:calc(100vw - 28px);padding:0;border-radius:99px;
+  display:inline-flex;align-items:center;justify-content:center;
+  background:hsl(var(--h) 46% 9% / .92);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border:1.5px solid var(--acc);color:var(--ink);
+  font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;
+  box-shadow:0 14px 36px -8px rgba(0,0,0,.85),0 0 24px var(--glow),inset 0 0 12px hsl(var(--h) 90% 60% / .2);
+  transform:translate3d(-50%,90px,0) scale(.46);opacity:0;
+  transition:transform .34s cubic-bezier(.18,1.38,.32,1),opacity .22s ease,padding .24s cubic-bezier(.16,1,.3,1);
 }
-@keyframes toastPop{0%{opacity:0;transform:translate(-50%,-70%) scale(.85)}18%{opacity:1;transform:translate(-50%,-115%) scale(1.04)}78%{opacity:1;transform:translate(-50%,-135%) scale(1)}100%{opacity:0;transform:translate(-50%,-165%) scale(.96)}}
+.lock-bubble.up{transform:translate3d(-50%,0,0) scale(1);opacity:1}
+.lock-bubble.wide{padding:0 16px}
+.lock-bubble.drop{
+  transform:translate3d(-50%,135px,0) scale(.58);opacity:0;
+  transition:transform .34s cubic-bezier(.55,0,1,.45),opacity .24s ease .09s;
+}
+.lock-bubble .lb-caret{
+  display:inline-block;width:1.5px;height:1.05em;margin-left:2px;flex:none;
+  background:var(--acc);box-shadow:0 0 8px var(--glow);
+  animation:twBlink .62s steps(2,jump-none) infinite;
+}
 
 /* ===== FLOATING "?" APP FINDER WIDGET ===== */
 #celHelp{position:fixed;right:24px;bottom:22px;z-index:185;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
@@ -651,10 +668,10 @@ html.potato .puzbeam{display:none}
 <main id="root">
 <section class="view" id="view-home">
   <div class="hero" id="hero">
-    <div class="hlayer base"><h1 class="heroT">CelSuite</h1></div>
-    <div class="hlayer liquid" id="liquid"><h1 class="heroT">CelSuite</h1></div>
-    <div class="reveal" id="revealLine" data-type="text" data-speed="42">By HenryJayz :)</div>
-    <div class="cue" id="cue" role="button" aria-label="Scroll down to The Suite">SCROLL</div>
+    <div class="hlayer base"><h1 class="heroT" data-type="text" data-speed="78" data-caret-ms="2000" data-sync="#liquidHeroT">CelSuite</h1></div>
+    <div class="hlayer liquid" id="liquid"><h1 class="heroT" id="liquidHeroT">CelSuite</h1></div>
+    <div class="reveal" id="revealLine" data-type="text" data-speed="42" data-caret-ms="2000">By HenryJayz :)</div>
+    <div class="cue" id="cue" role="button" aria-label="Scroll down to The Suite" data-type="text" data-speed="68" data-caret-ms="2000">SCROLL</div>
   </div>
   <div class="strip rv" id="stats"></div>
   <div class="suite-sep rv" aria-hidden="true"><span class="sep-node">❖</span></div>
@@ -1018,7 +1035,58 @@ $("labGrid").innerHTML=LAB.map((l,idx)=>`
    <div class="puzbeam"></div>
  </article>`).join("");
 
-let shakeTimer=0;
+let shakeTimer=0,activeBubbleCancel=null;
+function showLockBubble(msg){
+  if(activeBubbleCancel){activeBubbleCancel();activeBubbleCancel=null}
+  const el=document.createElement("div");
+  el.className="lock-bubble";
+  const txtSpan=document.createElement("span");
+  const caret=document.createElement("span");caret.className="lb-caret";caret.style.display="none";
+  el.append(txtSpan,caret);
+  document.body.appendChild(el);
+
+  const chars=Array.from(msg);
+  let dead=false,t1=0,t2=0,t3=0,iv=0;
+  activeBubbleCancel=()=>{
+    dead=true;clearTimeout(t1);clearTimeout(t2);clearTimeout(t3);clearInterval(iv);el.remove();
+  };
+
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{if(!dead)el.classList.add("up")}));
+  t1=setTimeout(()=>{
+    if(dead)return;
+    el.classList.add("wide");
+    caret.style.display="inline-block";
+    let i=0;
+    iv=setInterval(()=>{
+      if(dead){clearInterval(iv);return}
+      i++;
+      txtSpan.textContent=chars.slice(0,i).join("");
+      if(i>=chars.length){
+        clearInterval(iv);
+        t2=setTimeout(()=>{
+          if(dead)return;
+          let j=chars.length;
+          iv=setInterval(()=>{
+            if(dead){clearInterval(iv);return}
+            j--;
+            txtSpan.textContent=chars.slice(0,j).join("");
+            if(j<=0){
+              clearInterval(iv);
+              caret.style.display="none";
+              el.classList.remove("wide");
+              t3=setTimeout(()=>{
+                if(dead)return;
+                el.classList.add("drop");
+                setTimeout(()=>{if(!dead){el.remove();activeBubbleCancel=null}},380);
+              },140);
+            }
+          },15);
+        },3000);
+      }
+    },26);
+  },250);
+}
+
 $("labGrid").addEventListener("click",e=>{
   const card=e.target.closest(".lockcard");
   if(not(card))return;
@@ -1027,14 +1095,9 @@ $("labGrid").addEventListener("click",e=>{
   clearTimeout(shakeTimer);shakeTimer=setTimeout(()=>rootEl.classList.remove("screen-shake"),440);
   card.classList.remove("denied");void card.offsetWidth;card.classList.add("denied");
   setTimeout(()=>card.classList.remove("denied"),520);
-  const r=card.getBoundingClientRect();
-  const toast=document.createElement("div");toast.className="lock-toast";
   const item=LAB[Number(card.dataset.labIdx)];
-  toast.textContent=item&&item.done?"🔒 Finished, awaiting public drop!":"🔒 Locked in the Lab · still brewing!";
-  toast.style.left=(e.clientX||r.left+r.width/2)+"px";
-  toast.style.top=(e.clientY?e.clientY-12:r.top+18)+"px";
-  document.body.appendChild(toast);
-  setTimeout(()=>toast.remove(),1150);
+  const msg=item&&item.done?"🔒 Finished, awaiting public drop!":"🔒 Locked in the Lab · still brewing!";
+  showLockBubble(msg);
 });
 const featHTML=f=>f.map(x=>`<div class="fitem rv"><b>${escHTML(x[0])}</b><span class="selectable">${escHTML(x[1])}</span></div>`).join("");
 const dlHTML=(arr,url)=>arr.map(x=>`<div class="dlitem rv"><b>${ICO[x.ico]||""}${escHTML(x.t)}</b><span class="selectable">${escHTML(x.d)}</span><a class="btn" href="${url}" target="_blank" rel="noopener">Download ↗</a></div>`).join("");
@@ -1456,6 +1519,12 @@ if(typeof ResizeObserver==="function"){
 window.TYPEWRITER=(function(){
   const jobs=new Map();
   let twRAF=0;
+  function syncMirror(job,doneStr,ghostStr,hideCaret){
+    if(!job.mirror)return;
+    job.mirror.doneSpan.textContent=doneStr;
+    job.mirror.ghostSpan.textContent=ghostStr;
+    if(hideCaret&&job.mirror.caretSpan)job.mirror.caretSpan.style.opacity="0";
+  }
   function stepJobs(now){
     twRAF=0;
     if(IDLE.on||document.hidden||jobs.size===0)return;
@@ -1466,13 +1535,28 @@ window.TYPEWRITER=(function(){
     for(const [el,job] of jobs){
       if(now-job.last>=job.speed){
         job.last=now;
-        job.idx=Math.min(job.full.length,job.idx+job.step);
-        job.doneSpan.textContent=job.full.slice(0,job.idx);
-        job.ghostSpan.textContent=job.full.slice(job.idx);
-        if(job.idx>=job.full.length){
+        job.idx=Math.min(job.chars.length,job.idx+job.step);
+        const doneStr=job.chars.slice(0,job.idx).join("");
+        const ghostStr=job.chars.slice(job.idx).join("");
+        job.doneSpan.textContent=doneStr;
+        job.ghostSpan.textContent=ghostStr;
+        syncMirror(job,doneStr,ghostStr,false);
+        if(job.idx>=job.chars.length){
           jobs.delete(el);
           const fullText=job.full;
-          setTimeout(()=>{if(not(jobs.has(el)))el.textContent=fullText},380);
+          const hold=job.caretMs;
+          setTimeout(()=>{
+            if(not(jobs.has(el))){
+              job.caretSpan.style.opacity="0";
+              if(job.mirror)job.mirror.caretSpan.style.opacity="0";
+              setTimeout(()=>{
+                if(not(jobs.has(el))){
+                  el.textContent=fullText;
+                  if(job.mirrorEl)job.mirrorEl.textContent=fullText;
+                }
+              },320);
+            }
+          },hold);
         }
       }
     }
@@ -1484,16 +1568,30 @@ window.TYPEWRITER=(function(){
     if(REDUCED)return;
     const full=el.dataset.twRaw||(el.dataset.twRaw=el.textContent);
     if(not(full))return;
+    const chars=Array.from(full);
     const speed=Math.max(12,Number(el.dataset.speed)||26);
     const rawStep=Number(el.dataset.speed)<=6?8:Number(el.dataset.speed)<=16?3:1;
     const step=POTATO?rawStep*2:rawStep;
+    const isHdr=el.matches("h1,h2,.heroT,.cue");
+    const caretMs=el.dataset.caretMs?Number(el.dataset.caretMs):(isHdr?2000:420);
     const doneSpan=document.createElement("span");doneSpan.className="tw-done";
     const caretSpan=document.createElement("span");caretSpan.className="tw-caret";
     const ghostSpan=document.createElement("span");ghostSpan.className="tw-ghost";
     ghostSpan.textContent=full;
     el.textContent="";
     el.append(doneSpan,caretSpan,ghostSpan);
-    jobs.set(el,{full,speed,step,idx:0,last:performance.now(),doneSpan,ghostSpan});
+    let mirror=null,mirrorEl=null;
+    if(el.dataset.sync){
+      mirrorEl=document.querySelector(el.dataset.sync);
+      if(mirrorEl){
+        const md=document.createElement("span");md.className="tw-done";
+        const mc=document.createElement("span");mc.className="tw-caret";
+        const mg=document.createElement("span");mg.className="tw-ghost";mg.textContent=full;
+        mirrorEl.textContent="";mirrorEl.append(md,mc,mg);
+        mirror={doneSpan:md,caretSpan:mc,ghostSpan:mg};
+      }
+    }
+    jobs.set(el,{full,chars,speed,step,caretMs,idx:0,last:performance.now(),doneSpan,caretSpan,ghostSpan,mirror,mirrorEl});
     kick();
   }
   const twIO=new IntersectionObserver(entries=>{
