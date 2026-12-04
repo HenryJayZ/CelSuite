@@ -1577,7 +1577,6 @@ window.TYPEWRITER=(function(){
   WAKE.push(kick);
   document.addEventListener("visibilitychange",()=>{if(not(document.hidden))kick()});
   function play(el){
-    if(REDUCED)return;
     const full=el.dataset.twRaw||(el.dataset.twRaw=el.textContent);
     if(not(full))return;
     const chars=Array.from(full);
@@ -1918,7 +1917,7 @@ hero.addEventListener("touchmove",e=>{if(e.touches[0]){LSq.glideT=0;liquidSet(e.
 hero.addEventListener("touchend",liquidLeave,{passive:true});
 hero.addEventListener("touchcancel",liquidLeave,{passive:true});
 addEventListener("resize",()=>{if(LSq.centered)liquidCenter()},{passive:true});
-if(not(REDUCED))liquidKick();
+liquidKick();
 (function(){
   const bh=$("baseHeroT"),lh=$("liquidHeroT"),rl=$("revealLine"),cue=$("cue");
   [bh,lh,rl,cue].forEach(el=>{
