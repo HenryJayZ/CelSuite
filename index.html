@@ -163,7 +163,7 @@ footer .imgwrap.round .flogo{margin:0;width:100%;height:100%}
 .pz:hover .glare{opacity:1;transition:opacity .18s}
 .pz:hover .puzbeam{animation:beamsweep 1.2s ease-out 1}
 .puzbeam{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;
-  background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.38) 50%,transparent 58%) 180% 0/260% 100% no-repeat}
+  background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.55) 50%,transparent 62%) 180% 0/260% 100% no-repeat}
 @keyframes beamsweep{0%{background-position:180% 0;opacity:0}15%{opacity:.85}100%{background-position:-80% 0;opacity:0}}
 .chill .hub-gyro,.chill #tint,.chill .chip,.chill .lockico,.chill .badge,.chill .aboutbox .art,.chill .heroT{animation-play-state:paused}
 @keyframes fluid{0%{transform:scale(1) rotate(0deg) translate3d(0,0,0)}50%{transform:scale(1.12) rotate(4deg) translate3d(3%,-2%,0)}100%{transform:scale(1.04) rotate(-3deg) translate3d(-3%,2%,0)}}
@@ -337,6 +337,8 @@ html.potato .puzbeam{display:none}
 
 
 /* ===== CLASSIC PUZZLE MODE TOGGLE & RESTORED SUITE CARDS ===== */
+#apps{max-width:100%;padding-left:0;padding-right:0}
+.suite-hd,#appGrid{max-width:1120px;margin:0 auto;padding:0 clamp(14px,3vw,22px)}
 .suite-top{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap}
 .suite-sw{display:inline-flex;align-items:center;gap:4px;padding:4px;border-radius:99px;border:1px solid var(--line);background:hsl(var(--h) 42% 9% / .78);margin-bottom:20px}
 .suite-sw button{padding:7px 14px;border-radius:99px;font-size:12.5px;font-weight:600;color:var(--sub);display:inline-flex;align-items:center;gap:6px;transition:background .25s,color .25s,transform .2s,box-shadow .25s}
@@ -367,7 +369,7 @@ html.potato .puzbeam{display:none}
 /* ===== COMPACT LEFT-JOINED ROTARY WHEEL v3 (The Suite) ===== */
 .wheel-stage{
   --wg1:#19a35d;--wg2:#0e6b3c;--wg3:#053a20;
-  position:relative;z-index:1;isolation:isolate;width:100vw;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);min-height:470px;border-radius:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);border-left:none;border-right:none;
+  position:relative;z-index:1;isolation:isolate;width:100%;margin:0;min-height:470px;border-radius:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);border-left:none;border-right:none;
   background:
     radial-gradient(58% 85% at 10% 50%,color-mix(in srgb,var(--wg1) 24%,transparent),transparent 70%),
     radial-gradient(45% 60% at 90% 25%,color-mix(in srgb,var(--wg2) 18%,transparent),transparent 72%),
@@ -580,8 +582,12 @@ html.potato .puzbeam{display:none}
   .ghbtn{padding:6px 10px;font-size:12.5px}
 }
 @media (max-width:768px){
+  #nav{padding:8px 12px;gap:8px}
+  .logo{min-width:0;gap:8px}
+  .logo .wordmark{font-size:16.5px}
+  .ghbtn{margin-left:auto;padding:5px 10px;font-size:12px;flex:none}
   #nav .links{display:none}
-  #burger{display:flex}
+  #burger{display:flex;margin-left:2px;padding:8px;flex:none}
   .mobnote{display:block}
   .reveal{bottom:20%}
   .cue{bottom:calc(20% - 40px)}
@@ -599,7 +605,7 @@ html.potato .puzbeam{display:none}
   .strip:active .strip-row{animation-play-state:paused}
   .strip .chip{padding:5px 12px;font-size:11.5px;animation:none;flex:none;white-space:nowrap}
   .chip.dup{display:inline-flex}
-  .wheel-stage{min-height:450px;border-radius:0;width:100vw;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw)}
+  .wheel-stage{min-height:450px;border-radius:0;width:100%;margin:0}
   .wheel-hub{left:6px;width:72px;gap:6px}
   .hub-axle{width:66px;height:66px}
   .hub-core{width:54px;height:54px}
@@ -624,7 +630,7 @@ html.potato .puzbeam{display:none}
   .logo .wm-sub{display:none}
   #nav{backdrop-filter:none;-webkit-backdrop-filter:none;background:hsl(var(--h) 42% 8% / .95)}
   #tint,.heroT,.chip{animation:none}
-  #about .braille,.puzbeam{display:none}
+  #about .braille{display:none}
   .pz.suite::before{inset:0;will-change:auto;animation:none;opacity:.58;border-radius:18px}
   .lockcard .sil{opacity:.14;animation:none}
   .pz.suite::before{inset:0;will-change:auto;animation:none;opacity:.58;border-radius:18px}
@@ -678,13 +684,15 @@ html.potato .puzbeam{display:none}
   <div class="strip rv" id="stats"></div>
   <div class="suite-sep rv" aria-hidden="true"><span class="sep-node">❖</span></div>
   <section class="blk" id="apps">
-    <h2 class="rv" data-type="text" data-speed="38">The Suite</h2>
-    <p class="lead rv selectable"><span data-type="text" data-speed="20">Programs you didn't know you needed &ndash; Premium, offline-first, zero bloat</span><br><span class="vq" data-type="text" data-speed="30">Quick Version Explanation</span></p>
-    <div class="suite-top rv">
-      <div class="vertable selectable">| <b>vXXY.ZZ.&amp;&amp;</b> | XX = Year | Y = Month | Z = Day | &amp;&amp; = Version that Day |</div>
-      <div class="suite-sw" id="suiteMode" role="group" aria-label="The Suite layout mode">
-        <button class="on" type="button" data-mode="wheel">◎ Wheel</button>
-        <button type="button" data-mode="puzzle">❖ Classic Puzzle</button>
+    <div class="suite-hd">
+      <h2 class="rv" data-type="text" data-speed="38">The Suite</h2>
+      <p class="lead rv selectable"><span data-type="text" data-speed="20">Programs you didn't know you needed &ndash; Premium, offline-first, zero bloat</span><br><span class="vq" data-type="text" data-speed="30">Quick Version Explanation</span></p>
+      <div class="suite-top rv">
+        <div class="vertable selectable">| <b>vXXY.ZZ.&amp;&amp;</b> | XX = Year | Y = Month | Z = Day | &amp;&amp; = Version that Day |</div>
+        <div class="suite-sw" id="suiteMode" role="group" aria-label="The Suite layout mode">
+          <button class="on" type="button" data-mode="wheel">◎ Wheel</button>
+          <button type="button" data-mode="puzzle">❖ Classic Puzzle</button>
+        </div>
       </div>
     </div>
     <div class="wheel-stage rv" id="appWheel"></div>
@@ -1096,12 +1104,14 @@ function showLockBubble(msg,isDone){
   },250);
 }
 
+$("labGrid").addEventListener("pointerenter",e=>{const c=e.target.closest(".lockcard");if(c&&e.pointerType==="mouse"&&window.flashBeam)flashBeam(c)},true);
 $("labGrid").addEventListener("click",e=>{
   const card=e.target.closest(".lockcard");
   if(not(card))return;
   const rootEl=$("root");
   rootEl.classList.remove("screen-shake");void rootEl.offsetWidth;rootEl.classList.add("screen-shake");
   clearTimeout(shakeTimer);shakeTimer=setTimeout(()=>rootEl.classList.remove("screen-shake"),440);
+  if(window.flashBeam)flashBeam(card);
   card.classList.remove("denied");void card.offsetWidth;card.classList.add("denied");
   setTimeout(()=>card.classList.remove("denied"),520);
   const item=LAB[Number(card.dataset.labIdx)];
@@ -1264,8 +1274,8 @@ window.SUITE_WHEEL=(function(){
 
   function frame(now){
     raf=0;const dt=Math.min(50,Math.max(8,now-lastT));lastT=now;
-    if(IDLE.on||document.hidden||not(onScreen))return;
-    if(not(paused)&&not(hovered)&&popIdx===-1&&not(REDUCED)){
+    if(document.hidden||not(onScreen))return;
+    if(not(paused)&&not(hovered)&&popIdx===-1){
       autoAcc+=dt;const p=Math.min(1,autoAcc/AUTO_MS);
       hubProg.style.strokeDashoffset=(C*(1-p)).toFixed(1);
       if(autoAcc>=AUTO_MS)spinTo(activeIdx+1);
@@ -1275,13 +1285,28 @@ window.SUITE_WHEEL=(function(){
     renderCards();
     if(onScreen&&(not(paused)&&not(hovered)&&popIdx===-1||Math.abs(targetAngle-curAngle)>=0.04||Math.abs(vel)>=0.04))raf=requestAnimationFrame(frame);
   }
-  function kick(){if(not(raf)&&onScreen&&not(IDLE.on)&&not(document.hidden)){lastT=performance.now();raf=requestAnimationFrame(frame)}}
+  function kick(){if(not(raf)&&onScreen&&not(document.hidden)){lastT=performance.now();raf=requestAnimationFrame(frame)}}
   WAKE.push(kick);
-  new IntersectionObserver(es=>{onScreen=es[0].isIntersecting;if(onScreen)kick()},{threshold:0.08}).observe(stage);
-  addEventListener("scroll",()=>{const dy=scrollY-lastScrollY;lastScrollY=scrollY;if(not(onScreen)||IDLE.on||REDUCED||popIdx!==-1)return;vel+=Math.max(-3.0,Math.min(3.0,dy*0.04));kick()},{passive:true});
+  document.addEventListener("visibilitychange",()=>{if(not(document.hidden))kick()});
+  new IntersectionObserver(es=>{onScreen=es[0].isIntersecting;if(onScreen)kick()},{threshold:0.05}).observe(stage);
+  let scrollDebt=0;
+  addEventListener("scroll",()=>{
+    const dy=scrollY-lastScrollY;lastScrollY=scrollY;
+    if(not(onScreen)||popIdx!==-1)return;
+    vel+=Math.max(-5,Math.min(5,dy*0.14));
+    scrollDebt+=dy;
+    if(Math.abs(scrollDebt)>150){
+      spinTo(activeIdx+(scrollDebt>0?1:-1));
+      scrollDebt=0;
+    }else kick();
+  },{passive:true});
 
-  stage.addEventListener("pointerenter",()=>{hovered=true});
-  stage.addEventListener("pointerleave",()=>{hovered=false;clearTimeout(hoverTimer);closePop();kick()});
+  const hotZones=stage.querySelectorAll("#wheelTrack,#wheelHub");
+  hotZones.forEach(z=>{
+    z.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse")hovered=true});
+    z.addEventListener("pointerleave",e=>{if(e.pointerType==="mouse"){hovered=false;kick()}});
+  });
+  stage.addEventListener("pointerleave",e=>{if(e.pointerType==="mouse"){hovered=false;clearTimeout(hoverTimer);closePop();kick()}});
   slices.forEach(s=>{
     const idx=Number(s.dataset.wi);
     const hit=el=>el&&el.closest&&el.closest(".imgwrap.ic,.appicon,h3");
@@ -2116,14 +2141,18 @@ window.PUZZLE=(function(){
   },{threshold:0.12});
 
   /* Zero synchronous offsetWidth reflows; skips pulse while user is playing in Hero so Midori never stalls */
-  setInterval(()=>{
-    if(IDLE.on||document.hidden||not(vis.size)||MOB()||POTATO||CHILL||(heroOn&&LSq.inside))return;
-    const arr=[...vis];const pz=arr[Math.floor(Math.random()*arr.length)];
-    const beam=pz.querySelector(".puzbeam");
+  function flashBeam(pz){
+    const beam=pz&&pz.querySelector(".puzbeam");
     if(beam&&beam.animate){
-      beam.animate([{backgroundPosition:"180% 0",opacity:0},{opacity:.8,offset:.18},{backgroundPosition:"-80% 0",opacity:0}],{duration:1100,easing:"ease-out"});
+      beam.animate([{backgroundPosition:"180% 0",opacity:0},{opacity:.95,offset:.18},{backgroundPosition:"-80% 0",opacity:0}],{duration:950,easing:"cubic-bezier(.16,1,.3,1)"});
     }
-  },4500);
+  }
+  window.flashBeam=flashBeam;
+  setInterval(()=>{
+    if(document.hidden||not(vis.size))return;
+    const arr=[...vis];const pz=arr[Math.floor(Math.random()*arr.length)];
+    flashBeam(pz);
+  },2400);
 
   function apply(cont){
     const mob=MOB();
