@@ -1728,7 +1728,7 @@ heroMeasure();
 if(typeof ResizeObserver==="function")new ResizeObserver(heroMeasure).observe(hero);
 new IntersectionObserver(es=>{heroOn=es[0].isIntersecting;liquidKick()},{rootMargin:"5%"}).observe(hero);
 function liquidKick(){if(not(LSq.raf)&&not(IDLE.on)&&not(document.hidden)&&heroOn)LSq.raf=requestAnimationFrame(liquidFrame)}
-function liquidCenter(){LSq.tx=heroW/2;LSq.ty=heroH*.46}
+function liquidCenter(){LSq.tx=heroW/2;LSq.ty=heroH*.5}
 function liquidFrame(){
   LSq.raf=0;
   if(IDLE.on||document.hidden||not(heroOn))return;
@@ -1742,7 +1742,7 @@ function liquidFrame(){
       const prog=Math.min(1,elapsed/900);
       const eased=prog<.5?2*prog*prog:1-Math.pow(-2*prog+2,2)/2;
       LSq.tx=LSq.returnFrom.x+(heroW/2-LSq.returnFrom.x)*eased;
-      LSq.ty=LSq.returnFrom.y+(heroH*.46-LSq.returnFrom.y)*eased;
+      LSq.ty=LSq.returnFrom.y+(heroH*.5-LSq.returnFrom.y)*eased;
       if(prog>=1){LSq.returning=false;LSq.glideT=0}
     }
     for(let i=0;i<6;i++){
