@@ -118,7 +118,7 @@ html:not(.nav-done) #burger{animation:navItemIn .58s cubic-bezier(.2,1.35,.35,1)
 .suite-sep .sep-node{position:relative;z-index:1;width:24px;height:24px;border-radius:50%;background:hsl(var(--h) 44% 9% / .92);border:1px solid var(--acc);box-shadow:0 0 16px var(--glow),inset 0 0 8px var(--glow);display:flex;align-items:center;justify-content:center;color:var(--acc);font-size:10px;line-height:1;animation:sepPulse 3s ease-in-out infinite alternate}
 @keyframes sepGlide{0%{background-position:180% 0;opacity:0}20%{opacity:.95}80%{opacity:.95}100%{background-position:-80% 0;opacity:0}}
 @keyframes sepPulse{0%{transform:scale(.94);box-shadow:0 0 10px var(--glow)}100%{transform:scale(1.08);box-shadow:0 0 20px var(--glow)}}
-.blk{max-width:1120px;margin:0 auto;padding:clamp(52px,9vw,88px) clamp(14px,3vw,22px) 10px;position:relative;z-index:1}
+.blk{max-width:1120px;margin:0 auto;padding:clamp(52px,9vw,88px) clamp(14px,3vw,22px) 10px;position:relative;z-index:1;scroll-margin-top:76px}
 .blk h2{font-family:var(--disp);font-size:clamp(30px,5vw,52px);margin-bottom:6px;transition:text-shadow .35s,transform .35s cubic-bezier(.2,1.4,.3,1);display:inline-block}
 .blk h2:hover{text-shadow:0 0 22px var(--glow);transform:translateX(4px)}
 .blk .lead{color:var(--sub);max-width:680px;margin-bottom:20px}
@@ -403,7 +403,7 @@ html.potato #tint,html.potato .pz.suite::before,html.potato .chip,html.potato .l
 /* ===== COMPACT LEFT-JOINED ROTARY WHEEL v3 (The Suite) ===== */
 .wheel-stage{
   --wg1:#19a35d;--wg2:#0e6b3c;--wg3:#053a20;
-  position:relative;z-index:1;isolation:isolate;width:100%;margin:0;min-height:470px;border-radius:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);border-left:none;border-right:none;
+  position:relative;z-index:1;isolation:isolate;width:100%;margin:0;min-height:470px;scroll-margin-top:76px;border-radius:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);border-left:none;border-right:none;
   background:
     radial-gradient(58% 85% at 10% 50%,color-mix(in srgb,var(--wg1) 24%,transparent),transparent 70%),
     radial-gradient(45% 60% at 90% 25%,color-mix(in srgb,var(--wg2) 18%,transparent),transparent 72%),
@@ -517,15 +517,25 @@ html.potato #tint,html.potato .pz.suite::before,html.potato .chip,html.potato .l
 
 .wpop{
   position:absolute;right:clamp(22px,4vw,64px);top:50%;bottom:auto;left:calc(clamp(18px,4vw,64px) + 166px);z-index:220;
-  max-height:calc(100% - 28px);
+  max-height:calc(100% - 28px);overflow:hidden;isolation:isolate;
   border-radius:22px;padding:22px 24px;
-  background:linear-gradient(160deg,color-mix(in srgb,var(--g1) 14%,#0d0e13),#090a0e 72%);
+  background:#090a0e;
   border:1.5px solid color-mix(in srgb,var(--g1) 70%,#fff 12%);
   box-shadow:0 28px 80px -20px #000,0 0 42px -12px var(--g1),inset 0 1px 0 rgba(255,255,255,.2);
   display:flex;flex-direction:column;gap:12px;
   opacity:0;transform:translate3d(14px,-50%,0) scale(.95);pointer-events:none;
   transition:opacity .24s cubic-bezier(.16,1,.3,1),transform .28s cubic-bezier(.2,1.4,.3,1);
 }
+.wpop::before{
+  content:"";position:absolute;inset:-6%;z-index:0;pointer-events:none;opacity:.48;
+  background-image:var(--weave);background-size:cover;background-position:62% 48%;
+  transform:scale(1.22) rotate(-1deg);
+}
+.wpop::after{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:linear-gradient(155deg,rgba(7,8,12,.76) 0%,rgba(8,10,15,.54) 54%,color-mix(in srgb,var(--g1) 18%,rgba(6,8,12,.44)) 100%),radial-gradient(62% 85% at 14% 12%,color-mix(in srgb,var(--g1) 24%,transparent),transparent 72%);
+}
+.wpop>*{position:relative;z-index:1}
 .wpop.open{opacity:1;transform:translate3d(0,-50%,0);pointer-events:auto}
 .wheel-stage.pop-open .wheel-track{opacity:.14;filter:blur(2px);pointer-events:none;transition:opacity .22s,filter .22s}
 .wpop-head .imgwrap{width:56px;height:56px;border-radius:50%;flex:none}
