@@ -105,7 +105,6 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 @keyframes sepGlide{0%{background-position:180% 0;opacity:0}20%{opacity:.95}80%{opacity:.95}100%{background-position:-80% 0;opacity:0}}
 @keyframes sepPulse{0%{transform:scale(.94);box-shadow:0 0 10px var(--glow)}100%{transform:scale(1.08);box-shadow:0 0 20px var(--glow)}}
 .blk{max-width:1120px;margin:0 auto;padding:clamp(52px,9vw,88px) clamp(14px,3vw,22px) 10px;position:relative;z-index:1}
-#changelog{contain:layout style}
 .blk h2{font-family:var(--disp);font-size:clamp(30px,5vw,52px);margin-bottom:6px;transition:text-shadow .35s,transform .35s cubic-bezier(.2,1.4,.3,1);display:inline-block}
 .blk h2:hover{text-shadow:0 0 22px var(--glow);transform:translateX(4px)}
 .blk .lead{color:var(--sub);max-width:680px;margin-bottom:20px}
@@ -243,6 +242,7 @@ body.tab-asleep *,body.tab-asleep *::before,body.tab-asleep *::after{animation-p
 .logtabs button{padding:8px 16px;border-radius:99px;border:1px solid var(--line);font-size:13px;color:var(--sub);transition:transform .25s cubic-bezier(.2,1.4,.3,1),background .25s,color .25s,border-color .25s,box-shadow .25s}
 .logtabs button:hover{transform:translateY(-2px);color:var(--ink);border-color:var(--acc);box-shadow:0 5px 15px -5px var(--glow)}
 .logtabs button.on{background:var(--acc);color:#fff;border-color:transparent;box-shadow:0 6px 18px -5px var(--glow);transform:translateY(-1px)}
+.logwrap,.diagwrap{position:relative;border-radius:14px}
 .logbox{position:relative;border-radius:14px;border:1px solid var(--line);background:hsl(var(--h) 40% 9% / .7);padding:clamp(16px,4vw,30px);max-height:460px;overflow:auto;font-size:14px;transition:border-color .3s,box-shadow .3s}
 .logbox:hover{border-color:hsl(var(--h) 70% 65% / .38);box-shadow:0 12px 32px -16px var(--glow)}
 .logbox>*{animation:logCascade .38s cubic-bezier(.16,1,.3,1) both;animation-delay:var(--ld,0ms)}
@@ -317,9 +317,6 @@ footer small:hover{color:var(--ink)}
 @keyframes bpTrace{0%{stroke-dashoffset:100;opacity:1}100%{stroke-dashoffset:0;opacity:1}}
 @keyframes bpFade{to{opacity:0}}
 @keyframes bpTicks{0%{opacity:0}25%{opacity:.92}72%{opacity:.7}100%{opacity:0}}
-.bb-wipe-wait{opacity:0!important;clip-path:inset(0 100% 0 0 round 14px)!important}
-.bb-wipe-go{opacity:1;clip-path:inset(0 0 0 0 round 14px);animation:bpWipe .52s cubic-bezier(.16,1,.3,1) both}
-@keyframes bpWipe{0%{opacity:0;clip-path:inset(0 100% 60% 0 round 14px)}55%{opacity:1;clip-path:inset(0 0 12% 0 round 14px)}100%{opacity:1;clip-path:inset(0 0 0 0 round 14px)}}
 /* ===== 2026 TYPEWRITER ENGINE ===== */
 .tw-done{color:inherit}
 .tw-ghost{opacity:0;pointer-events:none;user-select:none}
@@ -769,7 +766,7 @@ html.potato .puzbeam{display:none}
       <button data-log="quis">Quick Utility Image Studio</button>
       <button data-log="cellium">Cellium</button>
     </div>
-    <div class="logbox rv selectable" id="logBox">loading…</div>
+    <div class="logwrap rv"><div class="logbox selectable" id="logBox">loading…</div></div>
   </section>
   <footer class="rv">
     <img class="flogo" id="flogo" src="assets/Cel Logo Circle-q50.webp" alt="" draggable="false" title="yes, I also change colors. try me 🎲 (hold 3.33s = sleep/wake the liquid cursor 😈)">
@@ -805,7 +802,7 @@ html.potato .puzbeam{display:none}
     <p class="tag rv selectable" data-type="text" data-speed="14">Bidirectional zero-lag screen mirroring: Phone ↔ PC. Multitouch digitizer, audio loopback, virtual macros, clipboard sync &ndash; all wireless, all instant.</p>
     <section class="blk"><h2 class="rv" data-type="text" data-speed="36">Features</h2><div class="fgrid" id="p2pFeat"></div></section>
     <section class="blk"><h2 class="rv" data-type="text" data-speed="36">How it works</h2>
-      <pre class="diagram rv selectable" data-type="text" data-speed="4">Phone (Android Client)                         PC (CelSuite Desktop)
+      <div class="diagwrap rv"><pre class="diagram selectable" data-type="text" data-speed="4">Phone (Android Client)                         PC (CelSuite Desktop)
        │                                                 │
        ├──── UDP Heartbeat (Port 5556) ─────────────────&gt;│  (Auto-Discovery)
        │                                                 │
@@ -813,7 +810,7 @@ html.potato .puzbeam{display:none}
        │                                                 │
        │&lt;─── Scrcpy Video Stream ────────────────────────┤  (Ultra-Low Latency)
        │                                                 │
-       ├──── TCP File &amp; Clipboard (Port 5558) ──────────&gt;│  (Bi-Directional Sync)</pre>
+       ├──── TCP File &amp; Clipboard (Port 5558) ──────────&gt;│  (Bi-Directional Sync)</pre></div>
     </section>
     <section class="blk"><h2 class="rv" data-type="text" data-speed="36">Downloads</h2><div class="dlgrid" id="p2pDl"></div></section>
     <div class="rv"><img class="banner foot" data-src="assets/Cel Banner Footer P2P Green.jpeg" alt="" draggable="false"></div>
@@ -929,7 +926,7 @@ html.potato .puzbeam{display:none}
     <p class="tag rv selectable" data-type="text" data-speed="14">Offline Local LLM Studio &amp; Desktop Voice Companion. 1,520 procedural dot-matrix expressions, deep reasoning accordions, Live full-screen calls, 11 cloud APIs + local GGUF.</p>
     <section class="blk"><h2 class="rv" data-type="text" data-speed="36">Features</h2><div class="fgrid" id="celliumFeat"></div></section>
     <section class="blk"><h2 class="rv" data-type="text" data-speed="36">How it works</h2>
-      <pre class="diagram rv selectable" data-type="text" data-speed="4">User Voice / Text Input                       Cellium Core Engine
+      <div class="diagwrap rv"><pre class="diagram selectable" data-type="text" data-speed="4">User Voice / Text Input                       Cellium Core Engine
        │                                                 │
        ├──── Mic-Energy VAD / Speech-to-Text ───────────&gt;│  (Whisper / Web STT)
        │                                                 │
@@ -939,7 +936,7 @@ html.potato .puzbeam{display:none}
        │                                                 │
        ├──── Thought Tag Parser (&lt;think&gt;...&lt;/think&gt;) ───&gt;│  (Collapsible Cards)
        │                                                 │
-       └──── Text-to-Speech &amp; Phoneme Sync ─────────────&gt;│  (Kokoro / Neural TTS)</pre>
+       └──── Text-to-Speech &amp; Phoneme Sync ─────────────&gt;│  (Kokoro / Neural TTS)</pre></div>
     </section>
     <section class="blk"><h2 class="rv" data-type="text" data-speed="36">Downloads</h2><div class="dlgrid" id="celliumDl"></div></section>
     <div class="rv"><img class="banner foot" data-src="assets/Cel_Cellium_Banner_Footer.webp" alt="" draggable="false"></div>
@@ -1784,10 +1781,9 @@ window.TYPEWRITER=(function(){
   return{observeScope,replayScope,play};
 })();
 
-/* ===== 2026 REAL-TIME WIREFRAME BOX BUILDER ENGINE (Zero-Thrash Scroll) ===== */
+/* ===== 2026 REAL-TIME WIREFRAME BOX BUILDER ENGINE (Unified Zero-Thrash) ===== */
 window.BOX_BUILDER=(function(){
-  const SEL_TRACE=".vertable,.suite-sw,.wheel-stage,.appcard,.lk,.ytbox,.fitem,.dlitem";
-  const SEL_WIPE=".logbox,.diagram";
+  const SEL_TRACE=".vertable,.suite-sw,.wheel-stage,.appcard,.lk,.ytbox,.fitem,.dlitem,.logwrap,.diagwrap";
   const pending=new WeakMap(),visibleQ=new Map();
   let flushRAF=0;
   function getRadius(el){
@@ -1801,7 +1797,7 @@ window.BOX_BUILDER=(function(){
   function clearBuild(el){
     const st=pending.get(el);
     if(st){clearTimeout(st.t1);clearTimeout(st.t2);clearTimeout(st.t3);if(st.bp)st.bp.remove();pending.delete(el)}
-    el.classList.remove("bb-wait","bb-building","bb-reveal","bb-shell-in","bb-wipe-wait","bb-wipe-go");
+    el.classList.remove("bb-wait","bb-building","bb-reveal","bb-shell-in");
     const sh=el.closest(".pz");
     if(sh)sh.classList.remove("bb-shell-wait","bb-shell-in");
     el.querySelectorAll(":scope > .box-bp").forEach(x=>x.remove());
@@ -1835,14 +1831,6 @@ window.BOX_BUILDER=(function(){
     },delay+720);
     pending.set(el,{bp,t1,t2,t3});
   }
-  function triggerWipe(el){
-    if(el.dataset.bbBuilt==="1")return;
-    el.dataset.bbBuilt="1";
-    el.classList.remove("bb-wipe-wait");
-    el.classList.add("bb-wipe-go");
-    const t1=setTimeout(()=>{el.classList.remove("bb-wipe-go");pending.delete(el)},560);
-    pending.set(el,{bp:null,t1,t2:0,t3:0});
-  }
   function flush(){
     flushRAF=0;
     if(visibleQ.size===0)return;
@@ -1850,12 +1838,11 @@ window.BOX_BUILDER=(function(){
     for(const [el,dim] of visibleQ){
       visibleQ.delete(el);
       if(el.dataset.bbBuilt==="1")continue;
-      items.push({el,w:dim.w,h:dim.h,top:dim.top,left:dim.left,wipe:dim.wipe});
+      items.push({el,w:dim.w,h:dim.h,top:dim.top,left:dim.left});
     }
     items.sort((a,b)=>a.top-b.top||a.left-b.left);
     const maxAnim=8;
     items.forEach((it,i)=>{
-      if(it.wipe){triggerWipe(it.el);return}
       if(i>=maxAnim){it.el.dataset.bbBuilt="1";clearBuild(it.el);return}
       triggerTrace(it.el,it.w,it.h,Math.min(i,4)*42);
     });
@@ -1871,7 +1858,7 @@ window.BOX_BUILDER=(function(){
       if(el.dataset.bbBuilt==="1")continue;
       const r=e.boundingClientRect;
       if(e.isIntersecting&&r.width>10){
-        visibleQ.set(el,{w:Math.max(24,Math.round(r.width)),h:Math.max(24,Math.round(r.height)),top:r.top,left:r.left,wipe:el.matches(SEL_WIPE)});
+        visibleQ.set(el,{w:Math.max(24,Math.round(r.width)),h:Math.max(24,Math.round(r.height)),top:r.top,left:r.left});
       }else if(not(e.isIntersecting)){
         if(visibleQ.has(el)){
           visibleQ.delete(el);
@@ -1885,16 +1872,13 @@ window.BOX_BUILDER=(function(){
   },{threshold:0.04,rootMargin:"40px 0px 40px 0px"});
   function prime(el){
     if(el.dataset.bbBuilt==="1")return;
-    if(el.matches(SEL_WIPE))el.classList.add("bb-wipe-wait");
-    else{
-      el.classList.add("bb-wait");
-      const sh=el.closest(".pz");
-      if(sh)sh.classList.add("bb-shell-wait");
-    }
+    el.classList.add("bb-wait");
+    const sh=el.closest(".pz");
+    if(sh)sh.classList.add("bb-shell-wait");
   }
   function observeScope(scope){
     const sc=scope||document;
-    sc.querySelectorAll(SEL_TRACE+","+SEL_WIPE).forEach(el=>{
+    sc.querySelectorAll(SEL_TRACE).forEach(el=>{
       prime(el);
       if(not(el.dataset.bbWatched)){el.dataset.bbWatched="1";bbIO.observe(el)}
     });
@@ -1902,7 +1886,7 @@ window.BOX_BUILDER=(function(){
   function replayScope(scope){
     const sc=scope||document;
     const toCheck=[];
-    sc.querySelectorAll(SEL_TRACE+","+SEL_WIPE).forEach(el=>{
+    sc.querySelectorAll(SEL_TRACE).forEach(el=>{
       visibleQ.delete(el);
       delete el.dataset.bbBuilt;
       clearBuild(el);
@@ -1914,7 +1898,7 @@ window.BOX_BUILDER=(function(){
       const rects=toCheck.map(el=>({el,r:el.getBoundingClientRect()}));
       for(const {el,r} of rects){
         if(r.width>10&&r.bottom>0&&r.top<innerHeight){
-          visibleQ.set(el,{w:Math.max(24,Math.round(r.width)),h:Math.max(24,Math.round(r.height)),top:r.top,left:r.left,wipe:el.matches(SEL_WIPE)});
+          visibleQ.set(el,{w:Math.max(24,Math.round(r.width)),h:Math.max(24,Math.round(r.height)),top:r.top,left:r.left});
         }
       }
       if(visibleQ.size>0)scheduleFlush();
@@ -2230,7 +2214,7 @@ const units=v=>{const ap=v.querySelector(":scope > .apppage");return[...(ap||v).
 function fallUnits(v){
   const ap=v.querySelector(":scope > .apppage");
   if(not(ap))return units(v);
-  const items=[...new Set(ap.querySelectorAll(":scope > .back, :scope > .rv, :scope > .blk > h2, :scope > .blk .fitem, :scope > .blk .dlitem, :scope > .blk .diagram"))];
+  const items=[...new Set(ap.querySelectorAll(":scope > .back, :scope > .rv, :scope > .blk > h2, :scope > .blk .fitem, :scope > .blk .dlitem, :scope > .blk .diagwrap"))];
   const vis=items.filter(el=>{const r=el.getBoundingClientRect();return r.width>0&&r.bottom>-80&&r.top<innerHeight+80});
   return vis.length?vis.slice(0,16):units(v);
 }
