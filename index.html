@@ -113,7 +113,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 .blk .lead{color:var(--sub);max-width:680px;margin-bottom:20px}
 .vq{color:var(--ink);font-size:13px;letter-spacing:.08em;text-transform:uppercase;display:inline-block;margin-top:4px;animation:vqPulse 3s ease-in-out infinite alternate}
 @keyframes vqPulse{0%{opacity:.78}100%{opacity:1}}
-.vertable{display:inline-block;margin:6px 0 28px;padding:10px 16px;border-radius:10px;border:1px solid var(--line);background:hsl(var(--h) 40% 10% / .7);font-family:Consolas,"Cascadia Code",monospace;font-size:12.5px;color:var(--sub);overflow-x:auto;max-width:100%;transition:transform .3s cubic-bezier(.2,1.4,.3,1),border-color .3s,box-shadow .3s}
+.vertable{position:relative;display:inline-block;margin:6px 0 28px;padding:10px 16px;border-radius:10px;border:1px solid var(--line);background:hsl(var(--h) 40% 10% / .7);font-family:Consolas,"Cascadia Code",monospace;font-size:12.5px;color:var(--sub);overflow-x:auto;max-width:100%;transition:transform .3s cubic-bezier(.2,1.4,.3,1),border-color .3s,box-shadow .3s}
 .vertable:hover{transform:translateY(-2px);border-color:var(--acc);box-shadow:0 8px 24px -8px var(--glow)}
 .vertable b{color:var(--acc)}
 .rv{opacity:0;transform:translateY(36px);transition:opacity .75s cubic-bezier(.16,1,.3,1),transform .75s cubic-bezier(.16,1,.3,1)}
@@ -233,7 +233,7 @@ body.tab-asleep *,body.tab-asleep *::before,body.tab-asleep *::after{animation-p
 .aboutbox .art{font-family:var(--sym);color:var(--acc);font-size:16px;letter-spacing:1px;margin-bottom:16px;display:inline-block;animation:catBob 3.2s ease-in-out infinite;text-shadow:0 0 12px var(--glow)}
 @keyframes catBob{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-4px) rotate(1.5deg)}}
 .aboutbox .sig{font-family:var(--disp);font-size:clamp(22px,3.4vw,30px);color:var(--acc);margin-top:10px;text-shadow:0 0 16px var(--glow)}
-.ytbox{display:inline-block;border-radius:14px;padding:16px 20px;border:1px solid var(--line);background:hsl(var(--h) 60% 50% / .10);transition:transform .3s cubic-bezier(.2,1.4,.3,1),background .25s,box-shadow .25s,border-color .25s;margin-top:8px}
+.ytbox{position:relative;display:inline-block;border-radius:14px;padding:16px 20px;border:1px solid var(--line);background:hsl(var(--h) 60% 50% / .10);transition:transform .3s cubic-bezier(.2,1.4,.3,1),background .25s,box-shadow .25s,border-color .25s;margin-top:8px}
 .ytbox:hover{background:hsl(var(--h) 60% 50% / .2);transform:translateY(-4px) scale(1.01);box-shadow:0 14px 34px -14px var(--glow);border-color:var(--acc)}
 .ytbox .ascii{font-family:Consolas,monospace;font-size:13px;line-height:1.5;color:var(--acc);margin:0 0 10px;overflow:auto}
 .ytnote{display:flex;align-items:center;gap:9px;color:var(--ink);font-size:13.5px;font-weight:600}
@@ -245,7 +245,7 @@ body.tab-asleep *,body.tab-asleep *::before,body.tab-asleep *::after{animation-p
 .logtabs button{padding:8px 16px;border-radius:99px;border:1px solid var(--line);font-size:13px;color:var(--sub);transition:transform .25s cubic-bezier(.2,1.4,.3,1),background .25s,color .25s,border-color .25s,box-shadow .25s}
 .logtabs button:hover{transform:translateY(-2px);color:var(--ink);border-color:var(--acc);box-shadow:0 5px 15px -5px var(--glow)}
 .logtabs button.on{background:var(--acc);color:#fff;border-color:transparent;box-shadow:0 6px 18px -5px var(--glow);transform:translateY(-1px)}
-.logbox{border-radius:14px;border:1px solid var(--line);background:hsl(var(--h) 40% 9% / .7);padding:clamp(16px,4vw,30px);max-height:460px;overflow:auto;font-size:14px;transition:border-color .3s,box-shadow .3s}
+.logbox{position:relative;border-radius:14px;border:1px solid var(--line);background:hsl(var(--h) 40% 9% / .7);padding:clamp(16px,4vw,30px);max-height:460px;overflow:auto;font-size:14px;transition:border-color .3s,box-shadow .3s}
 .logbox:hover{border-color:hsl(var(--h) 70% 65% / .38);box-shadow:0 12px 32px -16px var(--glow)}
 .logbox>*{animation:logCascade .38s cubic-bezier(.16,1,.3,1) both;animation-delay:var(--ld,0ms)}
 @keyframes logCascade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
@@ -296,13 +296,34 @@ footer small:hover{color:var(--ink)}
 .diagram{background:hsl(var(--h) 45% 6% / .85);border:1px solid var(--line);border-radius:14px;padding:22px;overflow:auto;font-family:Consolas,"Cascadia Code",monospace;font-size:12.5px;line-height:1.7;color:var(--sub);transition:transform .3s cubic-bezier(.2,1.4,.3,1),border-color .3s,box-shadow .3s}
 .diagram:hover{transform:translateY(-3px);border-color:var(--acc);box-shadow:0 14px 34px -14px var(--glow);color:var(--ink)}
 .dlgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
-.dlitem{border-radius:12px;border:1px solid var(--line);background:hsl(var(--h) 40% 11% / .65);padding:18px;display:flex;flex-direction:column;gap:8px;transition:transform .3s cubic-bezier(.2,1.4,.3,1),border-color .3s,box-shadow .3s,background .3s}
+.dlitem{position:relative;border-radius:12px;border:1px solid var(--line);background:hsl(var(--h) 40% 11% / .65);padding:18px;display:flex;flex-direction:column;gap:8px;transition:transform .3s cubic-bezier(.2,1.4,.3,1),border-color .3s,box-shadow .3s,background .3s}
 .dlitem:hover{transform:translateY(-4px);border-color:var(--acc);box-shadow:0 12px 28px -12px var(--glow);background:hsl(var(--h) 42% 13% / .78)}
 .dlitem b{font-size:15px;display:flex;align-items:center;gap:8px}
 .dlitem b svg{flex:none;opacity:.9;color:var(--acc);transition:transform .3s cubic-bezier(.2,1.5,.4,1)}
 .dlitem:hover b svg{transform:scale(1.22) rotate(-8deg)}
 .dlitem span{color:var(--sub);font-size:12.5px;flex:1;transition:color .25s}
 .dlitem:hover span{color:var(--ink)}
+/* ===== 2026 REAL-TIME BOX BLUEPRINT BUILDER ===== */
+.bb-wait,.bb-shell-wait{background:transparent!important;border-color:transparent!important;box-shadow:none!important}
+.bb-wait.vertable{color:transparent!important}
+.bb-shell-wait.pz.suite::before,.bb-shell-wait.pz.suite::after{opacity:0!important}
+.bb-wait>*:not(.box-bp):not(#wPop){opacity:0!important;transform:translateY(8px) scale(.982)!important}
+.bb-building>*:not(.box-bp):not(#wPop){opacity:0;transform:translateY(8px) scale(.982);transition:opacity .38s cubic-bezier(.16,1,.3,1),transform .42s cubic-bezier(.2,1.4,.3,1)}
+.bb-building.bb-reveal>*:not(.box-bp):not(#wPop){opacity:1;transform:none}
+.bb-shell-in{transition:background .44s ease,border-color .44s ease,box-shadow .48s ease,color .35s ease}
+.bb-shell-in.pz.suite::before{transition:opacity .48s ease}
+.bb-shell-in.pz.suite::after{transition:opacity .44s ease}
+.box-bp{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:8;overflow:visible}
+.box-bp-fill{opacity:0;animation:bpFill .72s cubic-bezier(.16,1,.3,1) var(--bbd,0ms) forwards}
+.box-bp-line{fill:none;stroke:var(--g1,var(--acc));stroke-width:1.75;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;filter:drop-shadow(0 0 7px var(--g1,var(--glow)));animation:bpTrace .54s cubic-bezier(.25,.9,.25,1) var(--bbd,0ms) forwards,bpFade .28s ease calc(var(--bbd,0ms) + 560ms) forwards}
+.box-bp-ticks{fill:none;stroke:var(--g1,var(--acc));stroke-width:1.6;opacity:0;animation:bpTicks .5s ease var(--bbd,0ms) forwards}
+@keyframes bpTrace{0%{stroke-dashoffset:100;opacity:1}100%{stroke-dashoffset:0;opacity:1}}
+@keyframes bpFade{to{opacity:0}}
+@keyframes bpTicks{0%{opacity:0}25%{opacity:.95}70%{opacity:.8}100%{opacity:0}}
+@keyframes bpFill{0%{opacity:0}35%{opacity:.2}100%{opacity:0}}
+.bb-wipe-wait{opacity:0!important;clip-path:inset(0 100% 0 0 round 14px)!important}
+.bb-wipe-go{opacity:1;clip-path:inset(0 0 0 0 round 14px);animation:bpWipe .68s cubic-bezier(.16,1,.3,1) both}
+@keyframes bpWipe{0%{opacity:0;clip-path:inset(0 100% 85% 0 round 14px);box-shadow:0 0 30px var(--glow);border-color:var(--acc)}55%{opacity:1;clip-path:inset(0 0 18% 0 round 14px);box-shadow:0 0 24px var(--glow);border-color:var(--acc)}100%{opacity:1;clip-path:inset(0 0 0 0 round 14px)}}
 /* ===== 2026 TYPEWRITER ENGINE ===== */
 .tw-done{color:inherit}
 .tw-ghost{opacity:0;pointer-events:none;user-select:none}
@@ -1399,8 +1420,10 @@ window.SUITE_WHEEL=(function(){
     if(isPuz){
       collectRV();
       if(window.PUZZLE)setTimeout(()=>PUZZLE.refresh(),30);
+      if(window.BOX_BUILDER)setTimeout(()=>BOX_BUILDER.replayScope(grid),60);
     }else{
       if(window.SUITE_WHEEL)SUITE_WHEEL.refresh();
+      if(window.BOX_BUILDER)setTimeout(()=>BOX_BUILDER.replayScope(wheel),40);
     }
     updateMaxScroll();
     if(window.CURSOR&&CURSOR.refresh)setTimeout(()=>CURSOR.refresh(),120);
@@ -1756,6 +1779,126 @@ window.TYPEWRITER=(function(){
   return{observeScope,replayScope,play};
 })();
 
+/* ===== 2026 REAL-TIME WIREFRAME BOX BUILDER ENGINE ===== */
+window.BOX_BUILDER=(function(){
+  const SEL_TRACE=".vertable,.suite-sw,.wheel-stage,.appcard,.lk,.ytbox,.fitem,.dlitem";
+  const SEL_WIPE=".logbox,.diagram";
+  const pending=new WeakMap();
+  let waveCount=0,waveResetTimer=0;
+  function nextDelay(){
+    clearTimeout(waveResetTimer);
+    const d=Math.min(waveCount,7)*58;
+    waveCount++;
+    waveResetTimer=setTimeout(()=>{waveCount=0},180);
+    return d;
+  }
+  function clearBuild(el){
+    const st=pending.get(el);
+    if(st){clearTimeout(st.t1);clearTimeout(st.t2);clearTimeout(st.t3);if(st.bp)st.bp.remove();pending.delete(el)}
+    el.classList.remove("bb-wait","bb-building","bb-reveal","bb-shell-in","bb-wipe-wait","bb-wipe-go");
+    const sh=el.closest(".pz");
+    if(sh){sh.classList.remove("bb-shell-wait","bb-shell-in")}
+    el.querySelectorAll(":scope > .box-bp").forEach(x=>x.remove());
+  }
+  function triggerTrace(el,delay){
+    if(el.dataset.bbBuilt==="1")return;
+    el.dataset.bbBuilt="1";
+    clearBuild(el);
+    const r=el.getBoundingClientRect();
+    const w=Math.max(24,Math.round(el.offsetWidth||r.width));
+    const h=Math.max(24,Math.round(el.offsetHeight||r.height));
+    const cs=getComputedStyle(el);
+    const rPx=parseFloat(cs.borderTopLeftRadius);
+    const rx=Number.isFinite(rPx)?Math.max(0,Math.min(28,Math.round(rPx))):12;
+    const tick=Math.min(10,Math.round(Math.min(w,h)*0.18));
+    const ns="http://www.w3.org/2000/svg";
+    const bp=document.createElementNS(ns,"svg");
+    bp.setAttribute("class","box-bp");
+    bp.setAttribute("aria-hidden","true");
+    bp.setAttribute("viewBox",`0 0 ${w} ${h}`);
+    bp.style.setProperty("--bbd",delay+"ms");
+    bp.innerHTML=`<rect class="box-bp-fill" x="1" y="1" width="${w-2}" height="${h-2}" rx="${rx}" fill="var(--g1,var(--acc))"/><rect class="box-bp-line" x="1" y="1" width="${w-2}" height="${h-2}" rx="${rx}" pathLength="100"/><path class="box-bp-ticks" d="M1,${tick} V1 H${tick} M${w-tick},1 H${w-1} V${tick} M1,${h-tick} V${h-1} H${tick} M${w-tick},${h-1} H${w-1} V${h-tick}"/>`;
+    el.appendChild(bp);
+    const sh=el.closest(".pz");
+    el.classList.add("bb-wait","bb-building");
+    if(sh)sh.classList.add("bb-shell-wait");
+    const t1=setTimeout(()=>{
+      el.classList.remove("bb-wait");
+      el.classList.add("bb-shell-in");
+      if(sh){sh.classList.remove("bb-shell-wait");sh.classList.add("bb-shell-in")}
+    },delay+200);
+    const t2=setTimeout(()=>{
+      el.classList.add("bb-reveal");
+    },delay+280);
+    const t3=setTimeout(()=>{
+      bp.remove();
+      el.classList.remove("bb-building","bb-reveal","bb-shell-in");
+      if(sh)sh.classList.remove("bb-shell-in");
+      pending.delete(el);
+    },delay+960);
+    pending.set(el,{bp,t1,t2,t3});
+  }
+  function triggerWipe(el,delay){
+    if(el.dataset.bbBuilt==="1")return;
+    el.dataset.bbBuilt="1";
+    clearBuild(el);
+    el.classList.add("bb-wipe-wait");
+    const t1=setTimeout(()=>{
+      el.classList.remove("bb-wipe-wait");
+      el.classList.add("bb-wipe-go");
+    },delay);
+    const t2=setTimeout(()=>{
+      el.classList.remove("bb-wipe-go");
+      pending.delete(el);
+    },delay+780);
+    pending.set(el,{bp:null,t1,t2,t3:0});
+  }
+  const bbIO=new IntersectionObserver(entries=>{
+    const hit=[];
+    for(const e of entries){
+      if(e.isIntersecting&&e.target.dataset.bbBuilt!=="1"&&e.target.offsetWidth>10)hit.push(e.target);
+    }
+    hit.sort((a,b)=>a.getBoundingClientRect().top-b.getBoundingClientRect().top||a.getBoundingClientRect().left-b.getBoundingClientRect().left);
+    for(const el of hit){
+      const d=nextDelay();
+      if(el.matches(SEL_WIPE))triggerWipe(el,d);else triggerTrace(el,d);
+    }
+  },{threshold:0.06,rootMargin:"0px 0px -20px 0px"});
+  function prime(el){
+    if(el.dataset.bbBuilt==="1")return;
+    if(el.matches(SEL_WIPE)){el.classList.add("bb-wipe-wait")}
+    else{
+      el.classList.add("bb-wait");
+      const sh=el.closest(".pz");
+      if(sh)sh.classList.add("bb-shell-wait");
+    }
+  }
+  function observeScope(scope){
+    const sc=scope||document;
+    sc.querySelectorAll(SEL_TRACE+","+SEL_WIPE).forEach(el=>{
+      prime(el);
+      if(not(el.dataset.bbWatched)){el.dataset.bbWatched="1";bbIO.observe(el)}
+    });
+  }
+  function replayScope(scope){
+    const sc=scope||document;
+    sc.querySelectorAll(SEL_TRACE+","+SEL_WIPE).forEach(el=>{
+      delete el.dataset.bbBuilt;
+      clearBuild(el);
+      prime(el);
+      if(not(el.dataset.bbWatched)){el.dataset.bbWatched="1";bbIO.observe(el)}
+      else{
+        const r=el.getBoundingClientRect();
+        if(r.width>10&&r.bottom>0&&r.top<innerHeight){
+          const d=nextDelay();
+          if(el.matches(SEL_WIPE))triggerWipe(el,d);else triggerTrace(el,d);
+        }
+      }
+    });
+  }
+  return{observeScope,replayScope};
+})();
+
 /* ===== 2026 ANIMATED +20% EXPANDING SCROLLBAR ENGINE ===== */
 window.CEL_SB=(function(){
   const sb=$("celSb"),thumb=$("celSbThumb");
@@ -2104,6 +2247,7 @@ async function transition(next){
   });
   collectRV();
   if(window.TYPEWRITER)TYPEWRITER.replayScope(newV);
+  if(window.BOX_BUILDER)setTimeout(()=>BOX_BUILDER.replayScope(newV),140);
   if(window.CURSOR&&CURSOR.refresh)setTimeout(()=>CURSOR.refresh(),120);
   scrollDirty=true;pitWake();
   if(next==="home")setTimeout(()=>{window.PUZZLE&&PUZZLE.refresh();window.SUITE_WHEEL&&SUITE_WHEEL.refresh()},720);
@@ -2497,6 +2641,7 @@ activateImgs(currentView());
 watchImgs();
 collectRV();
 TYPEWRITER.observeScope(document);
+BOX_BUILDER.observeScope(document);
 renderBrailleFrame();
 updateMaxScroll();
 requestAnimationFrame(pitFrame);
