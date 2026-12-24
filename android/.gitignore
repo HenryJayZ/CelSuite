@@ -1,0 +1,11 @@
+# Build outputs
+.gradle/
+build/
+app/build/
+local.properties
+*.iml
+.idea/
+
+# Signing secrets — NEVER commit (keep the local copies safe)
+keystore.properties
+*.keystore

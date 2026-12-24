@@ -1,0 +1,114 @@
+name: Build CelSuite PC
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag_name:
+        description: 'Release Tag (e.g. v2612.24.0)'
+        required: true
+        default: 'v2612.24.0'
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: read
+
+jobs:
+  linux-appimage:
+    name: Linux AppImage (Nuitka)
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      - name: Install system tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y patchelf ccache upx-ucl libegl1 libxkbcommon-x11-0 libxcb-cursor0 libnss3 libnspr4 libasound2t64 libglib2.0-0t64 libfontconfig1 libdbus-1-3
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r pc/requirements.txt nuitka
+
+      - name: Build pruned standalone (Linux)
+        working-directory: pc
+        run: |
+          python build_nuitka.py --target standalone --jobs 4
+          python tools/prune_dist.py dist/*.dist
+          DIST_DIR=$(ls -d dist/*.dist | head -1)
+          QTWEBENGINE_DISABLE_SANDBOX=1 QT_QPA_PLATFORM=offscreen "$DIST_DIR/CelSuite" --smoke-test
+
+      - name: Resolve version
+        run: |
+          TAG="${{ inputs.tag_name || github.ref_name }}"
+          echo "VERSION=${TAG#v}" >> "$GITHUB_ENV"
+
+      - name: Build AppImage
+        working-directory: pc
+        run: |
+          bash tools/build_linux_appimage.sh "dist/CelSuite-v${VERSION}-Linux-x86_64.AppImage"
+          QTWEBENGINE_DISABLE_SANDBOX=1 QT_QPA_PLATFORM=offscreen "dist/CelSuite-v${VERSION}-Linux-x86_64.AppImage" --appimage-extract-and-run --smoke-test
+          ls -lh dist/*.AppImage
+
+      - name: Upload Linux artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: CelSuite-Linux-AppImage
+          path: pc/dist/CelSuite-v*-Linux-x86_64.AppImage
+          if-no-files-found: error
+          retention-days: 14
+
+  windows-exe:
+    name: Windows EXE (Nuitka onefile)
+    runs-on: windows-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      - name: Install UPX
+        shell: pwsh
+        run: |
+          choco install upx -y --no-progress
+          if (Get-Command upx -ErrorAction SilentlyContinue) { upx --version | Select-Object -First 1 }
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r pc/requirements.txt nuitka
+
+      - name: Build onefile EXE (Windows)
+        working-directory: pc
+        shell: pwsh
+        run: |
+          python build_nuitka.py --target onefile --upx --jobs 4
+
+      - name: Smoke test and rename EXE
+        working-directory: pc
+        shell: pwsh
+        run: |
+          $tag = "${{ inputs.tag_name }}"
+          if (-not $tag) { $tag = $env:GITHUB_REF_NAME }
+          $version = $tag.TrimStart('v')
+          Copy-Item "dist\CelSuite.exe" "dist\CelSuite-v$version-Windows-x86_64.exe" -Force
+          $env:QTWEBENGINE_DISABLE_SANDBOX = "1"
+          $env:QT_QPA_PLATFORM = "offscreen"
+          & "dist\CelSuite-v$version-Windows-x86_64.exe" --smoke-test
+          Get-Item "dist\CelSuite-v$version-Windows-x86_64.exe" | Select-Object Name, Length
+
+      - name: Upload Windows artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: CelSuite-Windows-exe
+          path: pc/dist/CelSuite-v*-Windows-x86_64.exe
+          if-no-files-found: error
+          retention-days: 14
