@@ -31,12 +31,6 @@ NO_FOLLOW = [
 
 def build(target: str = "standalone", use_upx: bool = False, jobs: int | None = None) -> Path:
     fonts = sorted((PROJECT_DIR / "assets" / "soundfonts").glob("*.sf*"))
-    if not fonts and not os.environ.get("CELPIANO_ALLOW_NO_SOUNDFONTS"):
-        raise SystemExit(
-            "No SoundFonts found in assets/soundfonts/ — run "
-            "`python scripts/fetch_soundfonts.py all` first "
-            "(or set CELPIANO_ALLOW_NO_SOUNDFONTS=1 to build without them)."
-        )
     print(f"Embedding SoundFonts: {[f.name for f in fonts]}", flush=True)
     cmd = [
         sys.executable, "-m", "nuitka", f"--{target}",
