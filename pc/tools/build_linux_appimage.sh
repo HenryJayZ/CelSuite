@@ -1,63 +1,32 @@
 #!/usr/bin/env bash
-# Build a Linux x86_64 AppImage from Nuitka standalone output.
+# Build a Linux x86_64 AppImage from the Rust release binary.
 # Usage: bash tools/build_linux_appimage.sh [output-path]
 set -euo pipefail
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_DIR="$(cd "$HERE/.." && pwd)"
-DIST_DIR="$PROJECT_DIR/dist"
-OUT_PATH="${1:-$DIST_DIR/CelSuite-v2612.24.0-Linux-x86_64.AppImage}"
+OUT_PATH="${1:-$PROJECT_DIR/dist/CelSuite-v2612.24.0-Linux-x86_64.AppImage}"
+BIN_PATH="${CELSUITE_BIN:-$PROJECT_DIR/target/release/celsuite}"
 
-DIST_ROOT=""
-for d in "$DIST_DIR"/*.dist; do
-  if [[ -d "$d" ]] && find "$d" -maxdepth 1 -type f -perm -u+x | grep -q .; then
-    DIST_ROOT="$d"
-    break
-  fi
-done
-if [[ -z "$DIST_ROOT" ]]; then
-  echo "No Nuitka standalone .dist folder found in $DIST_DIR" >&2
+if [[ ! -x "$BIN_PATH" ]]; then
+  echo "Rust binary not found at $BIN_PATH (run cargo build --release first)" >&2
   exit 1
 fi
-if [[ -x "$DIST_ROOT/CelSuite" ]]; then
-  BIN_NAME="CelSuite"
-else
-  BIN_PATH="$(find "$DIST_ROOT" -maxdepth 1 -type f -perm -u+x ! -name '*.so*' | head -n 1)"
-  BIN_NAME="$(basename "$BIN_PATH")"
-fi
+BIN_NAME="$(basename "$BIN_PATH")"
 
 WORK="$(mktemp -d /tmp/celsuite-appimage.XXXXXX)"
 APPDIR="$WORK/CelSuite.AppDir"
-mkdir -p "$APPDIR/usr/bin" "$APPDIR/usr/lib" "$APPDIR/usr/share/icons/hicolor/512x512/apps" "$APPDIR/usr/share/applications"
-cp -a "$DIST_ROOT"/. "$APPDIR/usr/bin/"
+mkdir -p "$APPDIR/usr/bin" "$APPDIR/usr/share/icons/hicolor/512x512/apps" "$APPDIR/usr/share/applications"
+cp -a "$BIN_PATH" "$APPDIR/usr/bin/$BIN_NAME"
 
-# Icon (512x512 PNG generated from assets/icon.png)
 cp "$PROJECT_DIR/assets/icon.png" "$APPDIR/celsuite.png"
 cp "$APPDIR/celsuite.png" "$APPDIR/.DirIcon"
 cp "$APPDIR/celsuite.png" "$APPDIR/usr/share/icons/hicolor/512x512/apps/celsuite.png"
 
-cat > "$APPDIR/AppRun" <<'SH'
-#!/bin/sh
-HERE="$(dirname "$(readlink -f "$0")")"
-export LD_LIBRARY_PATH="$HERE/usr/lib:$HERE/usr/bin${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
-export QTWEBENGINE_DISABLE_SANDBOX=1
-exec "$HERE/usr/bin/__BIN_NAME__" "$@"
-SH
-sed -i "s/__BIN_NAME__/${BIN_NAME}/g" "$APPDIR/AppRun"
+printf '#!/bin/sh\nHERE="$(dirname "$(readlink -f "$0")")"\nexport WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS=1\nexec "$HERE/usr/bin/%s" "$@"\n' "$BIN_NAME" > "$APPDIR/AppRun"
 chmod +x "$APPDIR/AppRun"
 
-cat > "$APPDIR/celsuite.desktop" <<'EOF'
-[Desktop Entry]
-Type=Application
-Name=CelSuite
-Comment=The CelSuite mini-website as a native desktop app
-Exec=__BIN_NAME__
-Icon=celsuite
-Terminal=false
-Categories=Network;WebBrowser;Utility;
-StartupWMClass=CelSuite
-EOF
-sed -i "s/__BIN_NAME__/${BIN_NAME}/g" "$APPDIR/celpiano.desktop"
+printf '[Desktop Entry]\nType=Application\nName=CelSuite\nComment=The CelSuite mini-website as a native desktop app\nExec=%s\nIcon=celsuite\nTerminal=false\nCategories=Network;WebBrowser;Utility;\nStartupWMClass=CelSuite\n' "$BIN_NAME" > "$APPDIR/celsuite.desktop"
 cp "$APPDIR/celsuite.desktop" "$APPDIR/usr/share/applications/celsuite.desktop"
 
 TOOLS_DIR="${CELSUITE_APPIMAGE_TOOLS:-/tmp/opencode/appimagetool}"
