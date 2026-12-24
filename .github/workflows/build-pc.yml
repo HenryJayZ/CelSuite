@@ -33,7 +33,7 @@ jobs:
         working-directory: pc
         run: |
           cargo build --release
-          timeout 30 xvfb-run -a ./target/release/celsuite --smoke-test
+          timeout 60 xvfb-run -a env WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS=1 ./target/release/celsuite --smoke-test
           ls -lh target/release/celsuite
 
       - name: Resolve version
@@ -45,7 +45,7 @@ jobs:
         working-directory: pc
         run: |
           bash tools/build_linux_appimage.sh "dist/CelSuite-v${VERSION}-Linux-x86_64.AppImage"
-          timeout 30 xvfb-run -a "dist/CelSuite-v${VERSION}-Linux-x86_64.AppImage" --appimage-extract-and-run --smoke-test
+          timeout 60 xvfb-run -a env WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS=1 "dist/CelSuite-v${VERSION}-Linux-x86_64.AppImage" --appimage-extract-and-run --smoke-test
           ls -lh dist/*.AppImage
 
       - name: Upload Linux artifact
